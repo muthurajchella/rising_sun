@@ -1,25 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import LandingPage from "./components/LandingPage";
+import AboutPage from "./components/AboutPage";
+import ContactPage from "./components/ContactPage";
+import SoftwarePage from "./components/SoftwarePage";
+import AIPage from "./components/AIPage";
+import DigitalPage from "./components/DigitalPage";
+import CloudPage from "./components/CloudPage";
+import ITPage from "./components/ITPage";
+import DesignPage from "./components/DesignPage";
+import PortfolioPage from "./components/PortfolioPage";
 
-function App() {
+export default function App() {
+  const [currentPage, setCurrentPage] = useState("home");
+
+  const navigate = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const pages = {
+    home: <LandingPage onNavigate={navigate} />,
+    about: <AboutPage />,
+    contact: <ContactPage />,
+    software: <SoftwarePage onNavigate={navigate} />,
+    ai: <AIPage onNavigate={navigate} />,
+    digital: <DigitalPage onNavigate={navigate} />,
+    cloud: <CloudPage onNavigate={navigate} />,
+    it: <ITPage onNavigate={navigate} />,
+    design: <DesignPage onNavigate={navigate} />,
+    portfolio: <PortfolioPage />,
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <Navbar currentPage={currentPage} onNavigate={navigate} />
+      <main>{pages[currentPage] || <LandingPage onNavigate={navigate} />}</main>
+      <Footer onNavigate={navigate} />
     </div>
   );
 }
-
-export default App;

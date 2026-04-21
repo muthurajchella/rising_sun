@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <!-- Rays fanning out from bottom center -->
+  <g transform="translate(80,58)">
+    <line x1="0" y1="0" x2="-42" y2="-48" stroke="#E91E63" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-32" y2="-52" stroke="#F44336" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-20" y2="-54" stroke="#FF5722" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-7" y2="-56" stroke="#FF9800" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="6" y2="-55" stroke="#FFA726" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="18" y2="-52" stroke="#FFC107" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="30" y2="-47" stroke="#FFD600" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="40" y2="-40" stroke="#FFAB00" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+  <!-- Text -->
+  <text x="80" y="85" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#2D3561">Rising Sun</text>
+</svg>

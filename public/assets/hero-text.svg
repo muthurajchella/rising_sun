@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" fill="white">
+  <!-- WE RAISE -->
+  <text x="500" y="175" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="195" font-weight="900" letter-spacing="-6">WE RAISE</text>
+  <!-- Y -->
+  <text x="200" y="380" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="195" font-weight="900">Y</text>
+  <!-- Toggle pill (replacing OO) -->
+  <g transform="translate(340, 270)">
+    <rect x="0" y="0" width="240" height="112" rx="56" fill="none" stroke="white" stroke-width="10"/>
+    <circle cx="168" cy="56" r="38" fill="white"/>
+  </g>
+  <!-- U -->
+  <text x="780" y="380" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="195" font-weight="900">U</text>
+</svg>
