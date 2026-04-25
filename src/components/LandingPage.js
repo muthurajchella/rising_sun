@@ -279,7 +279,7 @@ export default function LandingPage({ onNavigate }) {
           ))}
         </div>
         <ScrollReveal delay={400}>
-          <div className="landing-projects-cta">
+          <div className="landing-projects-cta text-center">
             <button className="btn-know-more" onClick={() => onNavigate("portfolio")}>
               <span className="btn-text-default">Explore More</span>
               <span className="btn-text-hover">Let's Talk</span>
