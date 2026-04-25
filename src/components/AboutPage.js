@@ -1,5 +1,5 @@
 import React from "react";
-import { ABOUT, TESTIMONIALS } from "../data/siteData";
+import { ABOUT, LANDING, TESTIMONIALS } from "../data/siteData";
 import ContactForm from "./ContactForm";
 
 export default function AboutPage() {
@@ -7,42 +7,43 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero-home">
-        <div className="hero-home-inner">
-          <div className="hero-home-left">
-            <p className="hero-label">{d.hero.label}</p>
-            <h1>
-              {d.hero.heading[0]}
-              <br />
-              {d.hero.heading[1]}
-            </h1>
+      {/* Hero — dark bg with glow, label left, heading left, desc right */}
+      <section className="about-hero-section" style={{ backgroundImage: 'url(/assets/about-bg.png)' }}>
+        <div className="about-hero-overlay" />
+        <div className="about-hero-container">
+          <div className="about-hero-row">
+            <p className="about-hero-label">{d.hero.label}</p>
+            <div className="about-hero-right-desc">
+              <p>{d.hero.description}</p>
+            </div>
           </div>
-          <div className="hero-home-right">
-            <p>{d.hero.description}</p>
-          </div>
+          <h1 className="about-hero-heading">
+            {d.hero.heading[0]}<br />{d.hero.heading[1]}
+          </h1>
         </div>
-        <div className="hero-glow" />
       </section>
 
-      {/* Vision */}
-      <section className="section vision-section">
+      {/* Vision — centered title + single card with glow */}
+      <section className="section about-vision-section">
         <h2>Our Vision</h2>
-        <p className="vision-text">{d.vision.text}</p>
-        <div className="vision-card">
-          <div className="vision-card-icon">{d.visionCard.icon}</div>
-          <h3>{d.visionCard.title}</h3>
-          <p>{d.visionCard.text}</p>
+        <p className="section-subtitle">{d.vision.text}</p>
+        <div className="about-vision-wrap">
+          <div className="about-vision-glow" />
+          <div className="about-vision-single-card">
+            <span className="about-vision-icon">{d.visionCard.icon}</span>
+            <h3>{d.visionCard.title}</h3>
+            <p>{d.visionCard.text}</p>
+          </div>
         </div>
       </section>
 
-      {/* Approach */}
-      <section className="section approach-section">
+      {/* Approach — staggered 2-col */}
+      <section className="section">
         <h2>{d.approach.title}</h2>
         <p className="section-subtitle">{d.approach.subtitle}</p>
         <div className="approach-grid">
           {d.approach.steps.map((step, i) => (
-            <div key={i} className={`approach-card ${i % 2 !== 0 ? "offset" : ""}`}>
+            <div key={i} className={`approach-card${i % 2 !== 0 ? " offset" : ""}`}>
               <span className="approach-num">{step.num}</span>
               <h3>{step.title}</h3>
               <p>{step.desc}</p>
@@ -52,20 +53,29 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="section team-section">
-        <p className="section-label">{d.team.label}</p>
-        <h2>{d.team.title}</h2>
-        <div className="team-grid">
-          {d.team.members.map((m, i) => (
-            <div key={i} className="team-card">
-              <div className="team-img-wrap">
-                <img src={m.image} alt={m.name} />
+      {/* Team — use landing page team images */}
+      <section className="landing-team">
+        <div className="landing-team-container">
+          <div className="landing-team-header">
+            <p className="landing-team-label">{d.team.label}</p>
+            <h2 className="landing-team-title">{d.team.title}</h2>
+          </div>
+          <div className="landing-team-grid">
+            {LANDING.team.members.map((m, i) => (
+              <div key={i} className="landing-team-card">
+                <div className="landing-team-card-info">
+                  <h4>{m.name}</h4>
+                  <span className="landing-team-role">{m.role}</span>
+                </div>
+                <div className="landing-team-card-desc">
+                  <p>{m.desc}</p>
+                </div>
+                <div className="landing-team-card-img">
+                  <img src={m.image} alt={m.name} />
+                </div>
               </div>
-              <h4>{m.name}</h4>
-              <span className="team-role">{m.role}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

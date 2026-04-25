@@ -7,37 +7,47 @@ export default function PortfolioPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero-service">
-        <div className="hero-service-inner">
-          <div className="hero-service-left">
-            <p className="hero-label">{d.hero.category}</p>
-            <h1>{d.hero.title}</h1>
-          </div>
-        </div>
-        <div className="service-hero-img">
-          <img src={d.hero.image} alt={d.hero.title} />
-        </div>
+      {/* Hero — text only */}
+      <section className="portfolio-text-hero">
+        <p className="hero-label">{d.hero.category}</p>
+        <h1>{d.hero.title}</h1>
       </section>
 
-      {/* Summary */}
-      <section className="section">
-        <h2>Project summary</h2>
-        <p className="portfolio-summary">{d.hero.summary}</p>
+      {/* Banner image */}
+      <section className="portfolio-banner">
+        <img src="/assets/project-banner.png" alt={d.hero.title} />
       </section>
 
-      {/* Projects Grid */}
+      {/* Summary — left aligned */}
       <section className="section">
-        <h2>Our projects</h2>
-        <div className="projects-grid">
+        <h2 style={{ textAlign: "left" }}>Project Summary</h2>
+        <p className="portfolio-summary-left">{d.hero.summary}</p>
+      </section>
+
+      {/* Projects — same style as landing recent projects */}
+      <section className="landing-projects" style={{ backgroundImage: 'url(/assets/about-bg.png)' }}>
+        <div className="landing-projects-overlay" />
+        <div className="landing-projects-header">
+          <h2 className="landing-projects-title">Our Projects</h2>
+        </div>
+        <div className="landing-projects-grid">
           {d.projects.map((p, i) => (
-            <div key={i} className="project-card">
-              <div className="project-img">
-                <img src={p.image} alt={p.title} />
+            <div key={i} className="lp-card">
+              <div className="lp-card-img">
+                <img src="/assets/project-banner.png" alt={p.title} />
               </div>
-              <h4>{p.title}</h4>
-              <p>{p.desc}</p>
-              <span className="project-tag">{p.tag}</span>
+              <div className="lp-card-info">
+                <div className="lp-card-text">
+                  <h4>{p.title}</h4>
+                  <p>{p.desc}</p>
+                </div>
+                <div className="lp-card-arrow">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c9d1d9" strokeWidth="1.5">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" />
+                  </svg>
+                </div>
+              </div>
+              <span className="lp-card-tag">{p.tag}</span>
             </div>
           ))}
         </div>

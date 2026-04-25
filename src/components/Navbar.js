@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { NAV_ITEMS, SERVICE_DROPDOWN } from "../data/siteData";
 
 const SERVICE_IDS = SERVICE_DROPDOWN.map((s) => s.id);
@@ -7,13 +7,19 @@ export default function Navbar({ currentPage, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const [mobileServiceOpen, setMobileServiceOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeTimer = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isServiceActive = SERVICE_IDS.includes(currentPage);
 
   const go = (page) => {
-    const mapped = page === "it2" ? "it" : page;
-    onNavigate(mapped);
+    onNavigate(page);
     setMobileOpen(false);
     setDropdown(false);
     setMobileServiceOpen(false);
@@ -29,7 +35,7 @@ export default function Navbar({ currentPage, onNavigate }) {
   };
 
   return (
-    <nav className="navbar">
+    <nav className={`navbar${scrolled ? " navbar-scrolled" : ""}`}>
       <div className="navbar-inner">
         {/* Logo */}
         <div className="logo" onClick={() => go("home")} style={{ cursor: "pointer" }}>
@@ -44,7 +50,7 @@ export default function Navbar({ currentPage, onNavigate }) {
             onMouseEnter={openDropdown}
             onMouseLeave={closeDropdown}
           >
-            <span onClick={() => go("software")}>services</span>
+            <span onClick={() => go("software")}>Services</span>
             <span className="nav-arrow">▾</span>
             {dropdown && (
               <div
@@ -69,7 +75,7 @@ export default function Navbar({ currentPage, onNavigate }) {
             className={`nav-item ${currentPage === "about" ? "active" : ""}`}
             onClick={() => go("about")}
           >
-            <span>About us</span>
+            <span>About Us</span>
           </li>
           <li
             className={`nav-item ${currentPage === "portfolio" ? "active" : ""}`}
@@ -86,8 +92,9 @@ export default function Navbar({ currentPage, onNavigate }) {
         </ul>
 
         {/* CTA */}
-        <button className="btn-cta desktop-cta" onClick={() => go("contact")}>
-          let's talk
+        <button className="btn-know-more desktop-cta" onClick={() => go("contact")}>
+          <span className="btn-text-default">Let's Talk</span>
+          <span className="btn-text-hover">Let's Talk</span>
         </button>
 
         {/* Hamburger */}
@@ -108,11 +115,11 @@ export default function Navbar({ currentPage, onNavigate }) {
             <span className={`mobile-nav-link ${currentPage === "home" ? "active" : ""}`} onClick={() => go("home")}>Home</span>
           </li>
           <li className="mobile-nav-item">
-            <span className={`mobile-nav-link ${currentPage === "about" ? "active" : ""}`} onClick={() => go("about")}>About us</span>
+            <span className={`mobile-nav-link ${currentPage === "about" ? "active" : ""}`} onClick={() => go("about")}>About Us</span>
           </li>
           <li className="mobile-nav-item">
             <span className="mobile-nav-link" onClick={() => setMobileServiceOpen(!mobileServiceOpen)}>
-              services
+              Services
               <span className={`mobile-arrow ${mobileServiceOpen ? "rotated" : ""}`}>▸</span>
             </span>
             {mobileServiceOpen && (
@@ -127,10 +134,13 @@ export default function Navbar({ currentPage, onNavigate }) {
             <span className={`mobile-nav-link ${currentPage === "portfolio" ? "active" : ""}`} onClick={() => go("portfolio")}>Portfolios</span>
           </li>
           <li className="mobile-nav-item">
-            <span className={`mobile-nav-link ${currentPage === "contact" ? "active" : ""}`} onClick={() => go("contact")}>Contact us</span>
+            <span className={`mobile-nav-link ${currentPage === "contact" ? "active" : ""}`} onClick={() => go("contact")}>Contact Us</span>
           </li>
         </ul>
-        <button className="btn-cta mobile-cta" onClick={() => go("contact")}>let's talk</button>
+        <button className="btn-know-more mobile-cta" onClick={() => go("contact")}>
+          <span className="btn-text-default">Let's Talk</span>
+          <span className="btn-text-hover">Let's Talk</span>
+        </button>
       </div>
     </nav>
   );

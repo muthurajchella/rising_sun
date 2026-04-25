@@ -3,7 +3,7 @@
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About us" },
-  { id: "services", label: "services", isDropdown: true },
+  { id: "services", label: "Services", isDropdown: true },
   { id: "portfolio", label: "Portfolios" },
   { id: "contact", label: "Contact us", isCta: true },
 ];
@@ -14,8 +14,7 @@ export const SERVICE_DROPDOWN = [
   { id: "it", label: "IT Services & Support" },
   { id: "digital", label: "Digital Transformation" },
   { id: "cloud", label: "Cloud & Infrastructure" },
-  { id: "design", label: "Cybersecurity" },
-  { id: "it2", label: "Cybersecurity" },
+  { id: "design", label: "Graphic & UI/UX Design" },
 ];
 
 export const LANDING = {
@@ -28,7 +27,7 @@ export const LANDING = {
   about: {
     label: "About us",
     heading: ["Crafted Ideas.", "Curated Strategies.", "Start telling your", "own story"],
-    description: "We craft extraordinary strategies that goes into the heart of the people and understand their needs. We are the team of the best and most professional with 10+ years of experience in the field of digital transformation. Our capabilities include software development, AI & data intelligence, cloud services, IT services, and seamlessly software solutions. Our capabilities include software development, AI & data intelligence, cloud services, IT services, and seamlessly software solutions tailored to our clients' needs.",
+    description: "We craft extraordinary strategies that go into the heart of the people and understand their needs. We are a team of the best and most professional experts with 10+ years of experience in the field of digital transformation. Our capabilities include software development, AI & data intelligence, cloud services, IT services, and seamless software solutions tailored to our clients' needs.",
   },
   whatWeDo: {
     label: "Services",
@@ -44,41 +43,69 @@ export const LANDING = {
     label: "Portfolio",
     title: "Recent Projects",
     projects: [
-      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=80" },
-      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=80" },
-      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=80" },
-      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=80" },
+      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
+      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
+      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
+      { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
     ],
   },
   whyChoose: {
     label: "Solutions",
     title: "Why choose Rising sun",
-    subtitle: "Global Expertise",
-    points: ["Scalable Infrastructure", "AI-powered Solutions"],
+    rotatingItems: ["Global Expertise", "Intelligent Automation", "Scalable Enterprise Solutions", "Secure Infrastructure"],
     description: "Presence in 30+ countries with native understanding of regional markets and regulatory landscapes.",
   },
   techEcosystem: {
     label: "Frameworks",
     title: "Our Technology Ecosystem",
     tools: [
-      { name: "Figma", color: "#a259ff" },
-      { name: "Ps", color: "#31a8ff" },
-      { name: "Ai", color: "#ff9a00" },
-      { name: "Xd", color: "#ff61f6" },
-      { name: "Sketch", color: "#ffd700" },
-      { name: "InVision", color: "#ff3366" },
+      { name: "PS", image: "/assets/tech/ps.png" },
+      { name: "AI", image: "/assets/tech/ai.png" },
+      { name: "XD", image: "/assets/tech/xd.png" },
+      { name: "React", image: "/assets/tech/react.png" },
+      { name: "JS", image: "/assets/tech/js.png" },
+      { name: "BS", image: "/assets/tech/bootstrap.png" },
+      { name: "CSS", image: "/assets/tech/css.png" },
+      { name: "HTML", image: "/assets/tech/html.jpg" },
+      { name: "NODE", image: "/assets/tech/node.png" },
+      { name: "MONGO", image: "/assets/tech/mongo.png" },
+      { name: "PY", image: "/assets/tech/py.png" },
+      { name: "AWS", image: "/assets/tech/aws.png" },
+      { name: "Figma", image: "/assets/tech/figma.png" },
+      { name: "GIT", image: "/assets/tech/git.png" },
+      { name: "R", image: "/assets/tech/r.png" },
     ],
-    description: "We design and develop scalable, secure digital ecosystems for intelligence, security, cloud architecture, and seamlessly software solutions. Our capabilities include software development, AI & data intelligence, cloud services, IT services, and seamlessly software solutions tailored to our clients' needs.",
+    description: "We design and deploy global digital ecosystems powered by AI intelligence, secure cloud architecture, and enterprise software platforms. Our capabilities include smart city infrastructure, data-driven decision systems, cybersecurity resilience, and scalable managed services for future-ready organizations.",
   },
   team: {
-    label: "Rising team",
-    title: "A Team of  Rising Sun",
+    label: "Our Team",
+    title: "A Team of Rising Sun",
     members: [
-      { name: "Daniel Reyes", role: "CEO", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" },
-      { name: "Michael Tanaka", role: "CTO", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" },
-      { name: "Jonathan Clarke", role: "COO", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80" },
-      { name: "Sophia Martinez", role: "UX Designer", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" },
+      { name: "Daniel Reyes", role: "CEO", image: "/assets/team/DanielReyes.png", desc: "Leads the global vision and strategic direction of Rising Sun Globalized Firm. The CEO focuses on building international partnerships, expanding market presence, and aligning innovation with business growth. With a strong emphasis on global intelligence and digital transformation, the CEO ensures every solution delivers measurable value." },
+      { name: "Michael Tanaka", role: "CTO", image: "/assets/team/MichaelTanaka.png", desc: "Drives the technology strategy and oversees all engineering operations. The CTO architects scalable solutions, evaluates emerging technologies, and ensures technical excellence across every project delivered." },
+      { name: "Jonathan Clarke", role: "COO", image: "/assets/team/JonathanClarke.png", desc: "Manages day-to-day operations and ensures seamless delivery across all business units. The COO optimizes processes, manages resources, and maintains operational excellence at scale." },
+      { name: "Sophia Martinez", role: "UX Designer", image: "/assets/team/SophiaMartinez.png", desc: "Crafts intuitive user experiences and leads the design vision. Sophia ensures every interface is accessible, beautiful, and aligned with user needs and business objectives." },
     ],
+  },
+  customSolutions: {
+    heading: ["Custom Solutions", "For Your Business"],
+    items: [
+      { num: "01", label: "Web Development", active: true },
+      { num: "02", label: "WordPress Customization" },
+      { num: "03", label: "Web UX/UI" },
+      { num: "04", label: "Website Migration" },
+      { num: "05", label: "Shopify Customization" },
+    ],
+    preview: {
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&q=80",
+      title: "Web Development",
+      desc: "Fast, scalable, custom websites built to perform.",
+    },
+  },
+  serviceBanner: {
+    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80",
+    title: "Digital Transformation Consulting",
+    desc: "We help global enterprises define their new path of transformation.",
   },
 };
 
@@ -145,7 +172,7 @@ export const SOFTWARE = {
 
 export const AI = {
   hero: {
-    category: "AI development",
+    category: "AI Development",
     title: "AI & Data Intelligence",
     description:
       "Capitalize on the dawn of global intelligence. We integrate Advanced AI, Machine Learning models, and predictive analytics to transform your raw data into actionable business foresight. We build intelligence engines that autonomously solve complex tasks and drive smarter decision-making.",
@@ -209,8 +236,8 @@ export const IT = {
 
 export const DESIGN = {
   hero: {
-    category: "Design services",
-    title: "Graphic & UI UX Design",
+    category: "Design Services",
+    title: "Graphic & UI/UX Design",
     description:
       "Ensure impactful and user-centric digital experiences with our integrated design services. We combine high-quality visual design with intuitive UX strategies to create engaging, consistent, and scalable digital products.",
     image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&q=80",
@@ -225,7 +252,7 @@ export const DESIGN = {
 
 export const PORTFOLIO = {
   hero: {
-    category: "webdesign",
+    category: "Web Design",
     title: "Smart City & Urban AdTech",
     image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&q=80",
     summary:
@@ -260,7 +287,7 @@ export const FOOTER_DATA = {
   email: "ramesh@risingsunglobal.tech",
   cta: "Let's build something",
   ctaDesc: "If you would like to know more about our services, we'd love to hear from you!",
-  links: ["About us", "services", "Portfolios", "Solutions", "Contact us", "Terms & Condition"],
+  links: ["About Us", "Services", "Portfolios", "Solutions", "Contact Us", "Terms & Conditions"],
   legal: ["Privacy Policy", "Cookie Policy", "Legal"],
   socials: ["in", "𝕏", "▶", "✉"],
 };

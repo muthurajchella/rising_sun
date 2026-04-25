@@ -3,12 +3,12 @@ import { FOOTER_DATA } from "../data/siteData";
 
 export default function Footer({ onNavigate }) {
   const navMap = {
-    "About us": "about",
-    services: "software",
+    "About Us": "about",
+    Services: "software",
     Portfolios: "portfolio",
     Solutions: "home",
-    "Contact us": "contact",
-    "Terms & Condition": "home",
+    "Contact Us": "contact",
+    "Terms & Conditions": "home",
   };
 
   return (

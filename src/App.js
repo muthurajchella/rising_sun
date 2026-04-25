@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -15,10 +15,16 @@ import PortfolioPage from "./components/PortfolioPage";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState("home");
+  const [fade, setFade] = useState(true);
+  const mainRef = useRef(null);
 
   const navigate = (page) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setFade(false);
+    setTimeout(() => {
+      setCurrentPage(page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setFade(true);
+    }, 300);
   };
 
   const pages = {
@@ -37,7 +43,9 @@ export default function App() {
   return (
     <div className="app">
       <Navbar currentPage={currentPage} onNavigate={navigate} />
-      <main>{pages[currentPage] || <LandingPage onNavigate={navigate} />}</main>
+      <main ref={mainRef} className={`page-transition ${fade ? "page-visible" : "page-hidden"}`}>
+        {pages[currentPage] || <LandingPage onNavigate={navigate} />}
+      </main>
       <Footer onNavigate={navigate} />
     </div>
   );
