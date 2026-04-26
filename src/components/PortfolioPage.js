@@ -25,7 +25,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Projects — same style as landing recent projects */}
-      <section className="landing-projects" style={{ backgroundImage: 'url(/assets/about-bg.png)' }}>
+      <section className="landing-projects">
         <div className="landing-projects-overlay" />
         <div className="landing-projects-header">
           <h2 className="landing-projects-title">Our Projects</h2>
@@ -47,7 +47,7 @@ export default function PortfolioPage() {
                   </svg>
                 </div>
               </div>
-              <span className="lp-card-tag">{p.tag}</span>
+              {/* <span className="lp-card-tag">{p.tag}</span> */}
             </div>
           ))}
         </div>

@@ -19,8 +19,8 @@ export const SERVICE_DROPDOWN = [
 
 export const LANDING = {
   hero: {
-    subtitle: "A UX-Driven Creative Agency, Not a Design Expense",
-    bgImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=80",
+    subtitle: "Modern Web Solutions for Growing Businesses",
+    bgImage: "/assets/homestatic.png",
     bgVideo: "/assets/hero-video.mp4",
     marquee: "DIGITAL TRANSFORMATION  +  SOFTWARE DEVELOPMENT  +  AI & DATA  +  CLOUD SERVICES  +  CYBERSECURITY  +  ",
   },
@@ -53,7 +53,7 @@ export const LANDING = {
     label: "Solutions",
     title: "Why choose Rising sun",
     rotatingItems: ["Global Expertise", "Intelligent Automation", "Scalable Enterprise Solutions", "Secure Infrastructure"],
-    description: "Presence in 30+ countries with native understanding of regional markets and regulatory landscapes.",
+    description: "Presence in 40+ countries with deep understanding of regional markets and international regulations.",
   },
   techEcosystem: {
     label: "Frameworks",

@@ -8,7 +8,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero — dark bg with glow, label left, heading left, desc right */}
-      <section className="about-hero-section" style={{ backgroundImage: 'url(/assets/about-bg.png)' }}>
+      <section className="about-hero-section" >
         <div className="about-hero-overlay" />
         <div className="about-hero-container">
           <div className="about-hero-row">
