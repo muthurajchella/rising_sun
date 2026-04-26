@@ -32,12 +32,12 @@ export const LANDING = {
   whatWeDo: {
     label: "Services",
     title: "What we do",
-    image: "https://images.unsplash.com/photo-1677442135136-760c813028c4?w=1200&q=80",
+    image: "/assets/services-banner.png",
   },
   serviceFeature: {
     title: ["Digital Transformation", "Consulting"],
     description: "We help global enterprises define their new path of transformation. Our consultants identify inefficiencies, leverage emerging technologies, and build a cohesive digital roadmap that aligns with your core business goals, ensuring long-term scalability and market leadership.",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80",
+    image: "/assets/services-banner.png",
   },
   recentProjects: {
     label: "Portfolio",
@@ -97,13 +97,13 @@ export const LANDING = {
       { num: "05", label: "Shopify Customization" },
     ],
     preview: {
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&q=80",
+      image: "/assets/webDev.png",
       title: "Web Development",
       desc: "Fast, scalable, custom websites built to perform.",
     },
   },
   serviceBanner: {
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80",
+    image: "/assets/digitalTran.png",
     title: "Digital Transformation Consulting",
     desc: "We help global enterprises define their new path of transformation.",
   },
@@ -140,10 +140,10 @@ export const ABOUT = {
     label: "OUR TEAM",
     title: "A Team of Rising Sun",
     members: [
-      { name: "Daniel Reyes", role: "CEO", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" },
-      { name: "Michael Tanaka", role: "CTO", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" },
-      { name: "Jonathan Clarke", role: "COO", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80" },
-      { name: "Sophia Martinez", role: "UX Designer", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" },
+      { name: "Daniel Reyes", role: "CEO", image: "/assets/team/DanielReyes.png" },
+      { name: "Michael Tanaka", role: "CTO", image: "/assets/team/MichaelTanaka.png" },
+      { name: "Jonathan Clarke", role: "COO", image: "/assets/team/JonathanClarke.png" },
+      { name: "Sophia Martinez", role: "UX Designer", image: "/assets/team/SophiaMartinez.png" },
     ],
   },
 };
@@ -154,7 +154,7 @@ export const SOFTWARE = {
     title: "Global Enterprise Software Development",
     description:
       "We design and develop scalable, secure, and intuitive custom software tailored to complex enterprise needs. Leveraging cutting-edge stacks like Python, Java, JavaScript, we deliver powerful applications that operate seamlessly across borders and devices.",
-    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80",
+    image: "/assets/softwareDev.png",
   },
   solutions: [
     { num: "01", label: "Web Development", active: true },
@@ -164,7 +164,7 @@ export const SOFTWARE = {
     { num: "05", label: "Shopify Customization" },
   ],
   solutionPreview: {
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&q=80",
+    image: "/assets/webDev.png",
     title: "Web Development",
     desc: "Fast, scalable, custom websites built to perform. Designed with code that's clean, secure, and optimized.",
   },
@@ -176,7 +176,7 @@ export const AI = {
     title: "AI & Data Intelligence",
     description:
       "Capitalize on the dawn of global intelligence. We integrate Advanced AI, Machine Learning models, and predictive analytics to transform your raw data into actionable business foresight. We build intelligence engines that autonomously solve complex tasks and drive smarter decision-making.",
-    image: "https://images.unsplash.com/photo-1677442135136-760c813028c4?w=800&q=80",
+    image: "/assets/AIDev.png",
   },
   capabilities: [
     { icon: "🧠", title: "Machine Learning", desc: "Custom ML models trained on your data for predictive insights and intelligent automation." },
@@ -192,7 +192,7 @@ export const DIGITAL = {
     title: "Digital Transformation Consulting",
     description:
       "We help global enterprises define their new path of transformation. Our consultants identify inefficiencies, leverage emerging technologies, and build a cohesive digital roadmap that aligns with your core business goals, ensuring long-term scalability and market leadership.",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80",
+    image: "/assets/digitalTran.png",
   },
   steps: [
     { num: "01", title: "Assessment", desc: "Deep-dive analysis of current processes, technology stack, and market position.", icon: "🔍" },
@@ -208,7 +208,7 @@ export const CLOUD = {
     title: "Cloud Infrastructure & Multi-Cloud Services",
     description:
       "We architect and manage robust cloud environments that scale with your global ambition. Whether you require a private, public (AWS, Azure, GCP), or multi-cloud strategy, our experts ensure cost-efficiency, resource elasticity, and maximum agility for your critical operations.",
-    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80",
+    image: "/assets/cloudDev.png",
   },
   platforms: [
     { icon: "☁️", name: "AWS", desc: "Amazon Web Services architecture, migration, and managed services." },
@@ -224,7 +224,7 @@ export const IT = {
     title: "Global Managed IT Services & Support",
     description:
       "Ensure optimal, 24/7 technical operations with our dedicated managed services. We provide continuous infrastructure monitoring, technical support across all global time zones, and predictive maintenance, giving you the peace of mind to focus on global scaling.",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+    image: "/assets/ITdev.png",
   },
   offerings: [
     { icon: "🛡️", title: "24/7 Monitoring", desc: "Round-the-clock infrastructure monitoring and incident response." },
@@ -240,7 +240,7 @@ export const DESIGN = {
     title: "Graphic & UI/UX Design",
     description:
       "Ensure impactful and user-centric digital experiences with our integrated design services. We combine high-quality visual design with intuitive UX strategies to create engaging, consistent, and scalable digital products.",
-    image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&q=80",
+    image: "/assets/UXdev.png",
   },
   services: [
     { icon: "🎨", title: "UI/UX Design", desc: "User-centered interface design that delights and converts." },
@@ -254,15 +254,15 @@ export const PORTFOLIO = {
   hero: {
     category: "Web Design",
     title: "Smart City & Urban AdTech",
-    image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&q=80",
+    image: "/assets/portfolioBanner.png",
     summary:
       "The Challenge: Outdated urban infrastructure and static, non-engaging public communication. Our Solution: We integrate IoT sensors, Edge Computing, and Programmatic Ad-Tech to turn city streets into intelligent data hubs. The Result: Real-time, reactive advertising networks like Street-Smart that increase engagement and provide sustainable revenue for urban developers.",
   },
   projects: [
-    { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600&q=80" },
-    { title: "FinTech Payment Gateway", desc: "Secure, real-time payment processing for global transactions.", tag: "#fintech", image: "https://images.unsplash.com/photo-1563986768609-322da13575f2?w=600&q=80" },
-    { title: "HealthCare AI Platform", desc: "AI-driven diagnostics and patient management system.", tag: "#healthtech", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" },
-    { title: "E-Commerce Marketplace", desc: "Scalable multi-vendor marketplace with real-time analytics.", tag: "#ecommerce", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" },
+    { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/portfolioBanner.png" },
+    { title: "FinTech Payment Gateway", desc: "Secure, real-time payment processing for global transactions.", tag: "#fintech", image: "/assets/portfolioBanner.png" },
+    { title: "HealthCare AI Platform", desc: "AI-driven diagnostics and patient management system.", tag: "#healthtech", image: "/assets/portfolioBanner.png" },
+    { title: "E-Commerce Marketplace", desc: "Scalable multi-vendor marketplace with real-time analytics.", tag: "#ecommerce", image: "/assets/portfolioBanner.png" },
   ],
 };
 

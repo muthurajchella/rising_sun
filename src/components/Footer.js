@@ -6,7 +6,7 @@ export default function Footer({ onNavigate }) {
     "About Us": "about",
     Services: "software",
     Portfolios: "portfolio",
-    Solutions: "home",
+    Solutions: "contact",
     "Contact Us": "contact",
     "Terms & Conditions": "home",
   };

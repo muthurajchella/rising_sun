@@ -7,7 +7,7 @@ header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = json_decode(file_get_contents('php://input'), true);
     
-    $to = 'muthuraj.chella@gmail.com';
+    $to = 'ramesh@risingsunglobal.tech';
     $subject = 'New Contact Form Submission from ' . $data['fullName'];
     
     $message = "New Contact Form Submission\n\n";

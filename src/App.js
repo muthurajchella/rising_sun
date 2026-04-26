@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -13,38 +14,64 @@ import ITPage from "./components/ITPage";
 import DesignPage from "./components/DesignPage";
 import PortfolioPage from "./components/PortfolioPage";
 
+const ROUTE_MAP = {
+  home: "/",
+  about: "/about",
+  contact: "/contact",
+  software: "/services/software",
+  ai: "/services/ai",
+  digital: "/services/digital",
+  cloud: "/services/cloud",
+  it: "/services/it",
+  design: "/services/design",
+  portfolio: "/portfolio",
+};
+
+function getPageFromPath(pathname) {
+  for (const [page, path] of Object.entries(ROUTE_MAP)) {
+    if (path === pathname) return page;
+  }
+  return "home";
+}
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState("home");
+  const nav = useNavigate();
+  const location = useLocation();
   const [fade, setFade] = useState(true);
-  const mainRef = useRef(null);
+
+  const currentPage = getPageFromPath(location.pathname);
 
   const navigate = (page) => {
+    const path = ROUTE_MAP[page] || "/";
     setFade(false);
     setTimeout(() => {
-      setCurrentPage(page);
+      nav(path);
       window.scrollTo({ top: 0, behavior: "smooth" });
       setFade(true);
     }, 300);
   };
 
-  const pages = {
-    home: <LandingPage onNavigate={navigate} />,
-    about: <AboutPage />,
-    contact: <ContactPage />,
-    software: <SoftwarePage onNavigate={navigate} />,
-    ai: <AIPage onNavigate={navigate} />,
-    digital: <DigitalPage onNavigate={navigate} />,
-    cloud: <CloudPage onNavigate={navigate} />,
-    it: <ITPage onNavigate={navigate} />,
-    design: <DesignPage onNavigate={navigate} />,
-    portfolio: <PortfolioPage />,
-  };
+  useEffect(() => {
+    setFade(true);
+  }, [location.pathname]);
 
   return (
     <div className="app">
       <Navbar currentPage={currentPage} onNavigate={navigate} />
-      <main ref={mainRef} className={`page-transition ${fade ? "page-visible" : "page-hidden"}`}>
-        {pages[currentPage] || <LandingPage onNavigate={navigate} />}
+      <main className={`page-transition ${fade ? "page-visible" : "page-hidden"}`}>
+        <Routes>
+          <Route path="/" element={<LandingPage onNavigate={navigate} />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/services/software" element={<SoftwarePage onNavigate={navigate} />} />
+          <Route path="/services/ai" element={<AIPage onNavigate={navigate} />} />
+          <Route path="/services/digital" element={<DigitalPage onNavigate={navigate} />} />
+          <Route path="/services/cloud" element={<CloudPage onNavigate={navigate} />} />
+          <Route path="/services/it" element={<ITPage onNavigate={navigate} />} />
+          <Route path="/services/design" element={<DesignPage onNavigate={navigate} />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="*" element={<LandingPage onNavigate={navigate} />} />
+        </Routes>
       </main>
       <Footer onNavigate={navigate} />
     </div>

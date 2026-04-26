@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { NAV_ITEMS, SERVICE_DROPDOWN } from "../data/siteData";
+import { SERVICE_DROPDOWN } from "../data/siteData";
 
 const SERVICE_IDS = SERVICE_DROPDOWN.map((s) => s.id);
 

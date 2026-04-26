@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { CONTACT } from "../data/siteData";
 
 const COUNTRY_CODES = [
@@ -82,17 +82,6 @@ export default function ContactForm() {
 
   const selectedCountry = COUNTRY_MAP[form.countryCode] || COUNTRY_MAP["IN"];
   const maxLen = selectedCountry.maxLen;
-
-  useEffect(() => {
-    fetch("https://ipapi.co/json/")
-      .then(r => r.json())
-      .then(data => {
-        if (data.country_code && COUNTRY_MAP[data.country_code]) {
-          setForm(prev => ({ ...prev, countryCode: data.country_code }));
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

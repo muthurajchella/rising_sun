@@ -82,6 +82,60 @@ function ScrollReveal({ children, delay = 0 }) {
   );
 }
 
+function TeamCarousel({ members }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const len = members.length;
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => setActive((p) => (p + 1) % len), 4000);
+    return () => clearInterval(timer);
+  }, [len, paused]);
+
+  const goPrev = () => setActive((p) => (p - 1 + len) % len);
+  const goNext = () => setActive((p) => (p + 1) % len);
+
+  return (
+    <div
+      className="team-carousel-wrap"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <button className="team-carousel-arrow team-arrow-left" onClick={goPrev} aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <div className="team-carousel">
+        {members.map((m, i) => {
+          const diff = ((i - active + len) % len);
+          let cls = "team-carousel-item";
+          if (diff === 0) cls += " tc-center";
+          else if (diff === 1) cls += " tc-right";
+          else if (diff === len - 1) cls += " tc-left";
+          else cls += " tc-hidden";
+          return (
+            <div key={i} className={cls}>
+              <div className="team-carousel-img">
+                <img src={m.image} alt={m.name} />
+              </div>
+              <h4 className="team-carousel-name">{m.name}</h4>
+              <span className="team-carousel-role">{m.role}</span>
+              <p className="team-carousel-desc">{m.desc}</p>
+            </div>
+          );
+        })}
+      </div>
+      <button className="team-carousel-arrow team-arrow-right" onClick={goNext} aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export default function LandingPage({ onNavigate }) {
   const d = LANDING;
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -196,27 +250,36 @@ export default function LandingPage({ onNavigate }) {
 
       {/* ── SERVICES SECTION ── */}
       <section className="landing-services">
-        <div className="landing-services-overlay" style={{
-          backgroundImage: 'linear-gradient(to right, rgba(10,14,26,0.85) 0%, rgba(10,14,26,0.75) 50%, rgba(10,14,26,0.6) 100%), url(/assets/services-banner.png)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center, right center',
-          backgroundRepeat: 'no-repeat, no-repeat'
-        }} />
         <div className="landing-services-container">
-          <div className="landing-services-content">
-            <ScrollReveal>
-              <div className="landing-services-label">Our Services</div>
-            </ScrollReveal>
-            <ScrollReveal delay={200}>
-              <h2 className="landing-services-title">What We Do</h2>
-            </ScrollReveal>
-            <ScrollReveal delay={400}>
-              <p className="landing-services-desc">{d.serviceFeature.description}</p>
+          <div className="landing-services-inner">
+            <div className="landing-services-left">
+              <ScrollReveal>
+                <div className="landing-services-label">Our Services</div>
+              </ScrollReveal>
+              <ScrollReveal delay={200}>
+                <h2 className="landing-services-title">What We Do</h2>
+              </ScrollReveal>
+              <ScrollReveal delay={400}>
+                <p className="landing-services-desc">{d.serviceFeature.description}</p>
+              </ScrollReveal>
+              <ScrollReveal delay={600}>
+                <div className="landing-services-cta landing-services-cta-desktop">
+                  <button className="btn-know-more" onClick={() => onNavigate("software")}>
+                    <span className="btn-text-default">Explore Services</span>
+                    <span className="btn-text-hover">Let's Talk</span>
+                  </button>
+                </div>
+              </ScrollReveal>
+            </div>
+            <ScrollReveal delay={300}>
+              <div className="landing-services-right">
+                <img src={d.serviceFeature.image} alt="Our Services" />
+              </div>
             </ScrollReveal>
           </div>
-          <ScrollReveal delay={600}>
-            <div className="landing-services-cta">
-              <button className="btn-know-more" onClick={() => onNavigate("services")}>
+          <ScrollReveal delay={700}>
+            <div className="landing-services-cta landing-services-cta-mobile">
+              <button className="btn-know-more" onClick={() => onNavigate("software")}>
                 <span className="btn-text-default">Explore Services</span>
                 <span className="btn-text-hover">Let's Talk</span>
               </button>
@@ -332,24 +395,9 @@ export default function LandingPage({ onNavigate }) {
               <p className="landing-team-subtitle">Meet the experts driving innovation</p>
             </div>
           </ScrollReveal>
-          <div className="landing-team-grid">
-            {d.team.members.map((m, i) => (
-              <ScrollReveal key={i} delay={i * 100}>
-                <div className="landing-team-card">
-                  <div className="landing-team-card-info">
-                    <h4>{m.name}</h4>
-                    <span className="landing-team-role">{m.role}</span>
-                  </div>
-                  <div className="landing-team-card-desc">
-                    <p>{m.desc}</p>
-                  </div>
-                  <div className="landing-team-card-img">
-                    <img src={m.image} alt={m.name} />
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+          <ScrollReveal delay={200}>
+            <TeamCarousel members={d.team.members} />
+          </ScrollReveal>
         </div>
       </section>
 
