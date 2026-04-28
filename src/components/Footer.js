@@ -5,7 +5,7 @@ export default function Footer({ onNavigate }) {
   const navMap = {
     "About Us": "about",
     Services: "software",
-    Portfolios: "portfolio",
+    Portfolio: "portfolio",
     Solutions: "contact",
     "Contact Us": "contact",
     "Terms & Conditions": "home",
@@ -33,6 +33,22 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
       </div>
+      
+      <div className="footer-address">
+        <div className="footer-address-item">
+          <h4>{FOOTER_DATA.chennaiOffice.title}:</h4>
+          <p className="footer-company-name">{FOOTER_DATA.chennaiOffice.name}</p>
+          <p>{FOOTER_DATA.chennaiOffice.address}</p>
+          <a href={FOOTER_DATA.chennaiOffice.location} target="_blank" rel="noopener noreferrer" className="footer-location-link">
+            View Location →
+          </a>
+        </div>
+        <div className="footer-address-item">
+          <h4>{FOOTER_DATA.branch.title}:</h4>
+          <p>{FOOTER_DATA.branch.name}</p>
+        </div>
+      </div>
+      
       <div className="footer-nav">
         {FOOTER_DATA.links.map((link) => (
           <span key={link} onClick={() => onNavigate(navMap[link] || "home")}>

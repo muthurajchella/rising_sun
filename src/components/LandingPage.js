@@ -175,7 +175,7 @@ export default function LandingPage({ onNavigate }) {
         <div className="landing-hero-content">
           <div className="landing-hero-badge">
             <span className="badge-dot"></span>
-            <span>Digital Transformation Agency</span>
+            <span>Engineering the Future of Your Business</span>
           </div>
           <h1 className="landing-hero-title" data-text="WE RAISE">WE RAISE</h1>
           <div className="landing-hero-you">
@@ -189,7 +189,7 @@ export default function LandingPage({ onNavigate }) {
           <p className="landing-hero-sub">{d.hero.subtitle}</p>
           <div className="landing-hero-cta-group">
             <button className="btn-hero-primary" onClick={() => onNavigate("contact")}>
-              <span>Start Your Project</span>
+              <span>Get a Strategy Call</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -257,10 +257,14 @@ export default function LandingPage({ onNavigate }) {
                 <div className="landing-services-label">Our Services</div>
               </ScrollReveal>
               <ScrollReveal delay={200}>
-                <h2 className="landing-services-title">What We Do</h2>
+                <h2 className="landing-services-title">{d.whatWeDo.title}</h2>
               </ScrollReveal>
               <ScrollReveal delay={400}>
-                <p className="landing-services-desc">{d.serviceFeature.description}</p>
+                <div className="landing-services-features">
+                  {d.serviceFeature.features.map((feature, i) => (
+                    <p key={i} className="landing-services-feature-item">{feature}</p>
+                  ))}
+                </div>
               </ScrollReveal>
               <ScrollReveal delay={600}>
                 <div className="landing-services-cta landing-services-cta-desktop">
@@ -285,6 +289,18 @@ export default function LandingPage({ onNavigate }) {
               </button>
             </div>
           </ScrollReveal>
+          
+          {/* Additional section below */}
+          <div className="landing-services-bottom-section">
+            <ScrollReveal delay={100}>
+              <h3 className="landing-services-bottom-title">
+                {d.serviceFeature.title[0]}<br />{d.serviceFeature.title[1]}
+              </h3>
+            </ScrollReveal>
+            <ScrollReveal delay={300}>
+              <p className="landing-services-bottom-desc">{d.serviceFeature.description}</p>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
       {/* ── RECENT PROJECTS ── */}

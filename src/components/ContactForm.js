@@ -143,13 +143,13 @@ export default function ContactForm() {
     try {
       const submitData = { ...form, phone: `${selectedCountry.code} ${form.phone}` };
       delete submitData.countryCode;
-      const response = await fetch('/send-email.php', {
+      const response = await fetch('http://localhost:5000/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(submitData),
       });
       const result = await response.json();
-      if (result.success) {
+      if (response.ok && result.success) {
         setSubmitted(true);
         setTimeout(() => setSubmitted(false), 5000);
         setForm(prev => ({
@@ -157,7 +157,7 @@ export default function ContactForm() {
           countryCode: prev.countryCode, projectType: "", budget: "", timeline: "", details: "",
         }));
       } else {
-        alert('Failed to send message. Please try again.');
+        alert(result.message || 'Failed to send message. Please try again.');
       }
     } catch (error) {
       console.error('Error submitting form:', error);

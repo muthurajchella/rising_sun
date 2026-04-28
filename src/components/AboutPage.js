@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import { ABOUT, LANDING, TESTIMONIALS } from "../data/siteData";
+import React, { useState, useEffect } from "react";
+import { ABOUT, LANDING } from "../data/siteData";
 import ContactForm from "./ContactForm";
 
 function TeamCarousel({ members }) {
@@ -52,71 +52,6 @@ function TeamCarousel({ members }) {
           <path d="M9 18l6-6-6-6" />
         </svg>
       </button>
-    </div>
-  );
-}
-
-function TestimonialCarousel({ items }) {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => setActive((p) => (p + 1) % items.length), 3500);
-    return () => clearInterval(timer);
-  }, [items.length]);
-
-  return (
-    <div className="testi-carousel">
-      {items.map((t, i) => {
-        const diff = ((i - active + items.length) % items.length);
-        let cls = "testi-carousel-item";
-        if (diff === 0) cls += " tc-center";
-        else if (diff === 1) cls += " tc-right";
-        else if (diff === items.length - 1) cls += " tc-left";
-        else cls += " tc-hidden";
-        return (
-          <div key={i} className={cls}>
-            <div className="testi-carousel-header">
-              <div className="testi-carousel-avatar" />
-              <div>
-                <strong>{t.name}</strong>
-                <span>{t.role}</span>
-              </div>
-            </div>
-            <span className="testi-carousel-quote">❝</span>
-            <p>{t.text}</p>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function ScrollReveal({ children, delay = 0 }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => setIsVisible(true), delay);
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [delay]);
-
-  return (
-    <div
-      ref={ref}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-        transition: 'opacity 0.8s ease, transform 0.8s ease'
-      }}
-    >
-      {children}
     </div>
   );
 }
@@ -183,20 +118,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Testimonials — carousel like Tech Stack */}
-      <section className="testi-section">
+      {/* Testimonials — commented out for now */}
+      {/* <section className="testi-section">
         <div className="testi-container">
-          <ScrollReveal>
-            <div className="testi-header">
-              <div className="section-label">Testimonials</div>
-              <h2 className="testi-title">Trusted to Deliver</h2>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal delay={200}>
-            <TestimonialCarousel items={TESTIMONIALS} />
-          </ScrollReveal>
+          <div className="testi-header">
+            <div className="section-label">Testimonials</div>
+            <h2 className="testi-title">Trusted to Deliver</h2>
+          </div>
+          <TestimonialCarousel items={TESTIMONIALS} />
         </div>
-      </section>
+      </section> */}
 
       <ContactForm />
     </>

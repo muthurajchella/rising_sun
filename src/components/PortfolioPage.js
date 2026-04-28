@@ -9,7 +9,6 @@ export default function PortfolioPage() {
     <>
       {/* Hero — text only */}
       <section className="portfolio-text-hero">
-        <p className="hero-label">{d.hero.category}</p>
         <h1>{d.hero.title}</h1>
       </section>
 
@@ -24,14 +23,14 @@ export default function PortfolioPage() {
         <p className="portfolio-summary-left">{d.hero.summary}</p>
       </section>
 
-      {/* Projects — same style as landing recent projects */}
+      {/* Projects — same style as landing recent projects - Only first row */}
       <section className="landing-projects">
         <div className="landing-projects-overlay" />
         <div className="landing-projects-header">
           <h2 className="landing-projects-title">Our Projects</h2>
         </div>
         <div className="landing-projects-grid">
-          {d.projects.map((p, i) => (
+          {d.projects.slice(0, 2).map((p, i) => (
             <div key={i} className="lp-card">
               <div className="lp-card-img">
                 <img src="/assets/project-banner.png" alt={p.title} />
@@ -47,7 +46,6 @@ export default function PortfolioPage() {
                   </svg>
                 </div>
               </div>
-              {/* <span className="lp-card-tag">{p.tag}</span> */}
             </div>
           ))}
         </div>

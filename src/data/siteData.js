@@ -2,10 +2,10 @@
 
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About us" },
+  { id: "about", label: "About Us" },
   { id: "services", label: "Services", isDropdown: true },
-  { id: "portfolio", label: "Portfolios" },
-  { id: "contact", label: "Contact us", isCta: true },
+  { id: "portfolio", label: "Portfolio" },
+  { id: "contact", label: "Contact Us", isCta: true },
 ];
 
 export const SERVICE_DROPDOWN = [
@@ -19,24 +19,29 @@ export const SERVICE_DROPDOWN = [
 
 export const LANDING = {
   hero: {
-    subtitle: "Modern Web Solutions for Growing Businesses",
+    subtitle: "We bridge the gap between complex technology and seamless user experiences through custom software, AI-driven data and digital transformation",
     bgImage: "/assets/homestatic.png",
     bgVideo: "/assets/hero-video.mp4",
     marquee: "DIGITAL TRANSFORMATION  +  SOFTWARE DEVELOPMENT  +  AI & DATA  +  CLOUD SERVICES  +  CYBERSECURITY  +  ",
   },
   about: {
     label: "About us",
-    heading: ["Crafted Ideas.", "Curated Strategies.", "Start telling your", "own story"],
-    description: "We craft extraordinary strategies that go into the heart of the people and understand their needs. We are a team of the best and most professional experts with 10+ years of experience in the field of digital transformation. Our capabilities include software development, AI & data intelligence, cloud services, IT services, and seamless software solutions tailored to our clients' needs.",
+    heading: ["Empowering the", "Global Digital", "Frontier"],
+    description: "At Rising Sun Globalized Firm, we don't just build software—we engineer the future. With over a decade of expertise, we serve as the technical backbone for ambitious brands worldwide. From the complexities of AI-driven intelligence to the rigors of enterprise cybersecurity, our mission is to provide the stability and innovation required to lead in a hyper-connected world. We bridge the gap between visionary ideas and global-scale execution.",
   },
   whatWeDo: {
     label: "Services",
-    title: "What we do",
+    title: "Why Global Leaders Choose Rising Sun.",
     image: "/assets/services-banner.png",
   },
   serviceFeature: {
-    title: ["Digital Transformation", "Consulting"],
-    description: "We help global enterprises define their new path of transformation. Our consultants identify inefficiencies, leverage emerging technologies, and build a cohesive digital roadmap that aligns with your core business goals, ensuring long-term scalability and market leadership.",
+    title: ["Strategic Solutions for a", "Digital-First World."],
+    description: "We transform technical complexity into your competitive advantage. Rising Sun provides the end-to-end expertise required to build, secure, and scale your global operations.",
+    features: [
+      "Global-Ready Scalability: Our solutions are designed to handle millions of users across multiple time zones without a glitch.",
+      "10+ Years of Precision: A decade of experience in digital transformation means we've seen every challenge—and solved them all.",
+      "Zero-Trust Security: We integrate security into the very first line of code, not as an afterthought."
+    ],
     image: "/assets/services-banner.png",
   },
   recentProjects: {
@@ -58,6 +63,7 @@ export const LANDING = {
   techEcosystem: {
     label: "Frameworks",
     title: "Our Technology Ecosystem",
+    description: "We empower global enterprises to outpace the competition by integrating the world's most advanced App Development, Digital Transformation, Cloud Architectures and Artificial Intelligence. At Rising Sun, we don't just solve IT problems; we build intelligent, self-scaling ecosystems that turn your data into your greatest asset",
     tools: [
       { name: "PS", image: "/assets/tech/ps.png" },
       { name: "AI", image: "/assets/tech/ai.png" },
@@ -75,7 +81,6 @@ export const LANDING = {
       { name: "GIT", image: "/assets/tech/git.png" },
       { name: "R", image: "/assets/tech/r.png" },
     ],
-    description: "We design and deploy global digital ecosystems powered by AI intelligence, secure cloud architecture, and enterprise software platforms. Our capabilities include smart city infrastructure, data-driven decision systems, cybersecurity resilience, and scalable managed services for future-ready organizations.",
   },
   team: {
     label: "Our Team",
@@ -252,7 +257,6 @@ export const DESIGN = {
 
 export const PORTFOLIO = {
   hero: {
-    category: "Web Design",
     title: "Smart City & Urban AdTech",
     image: "/assets/portfolioBanner.png",
     summary:
@@ -287,7 +291,17 @@ export const FOOTER_DATA = {
   email: "ramesh@risingsunglobal.tech",
   cta: "Let's build something",
   ctaDesc: "If you would like to know more about our services, we'd love to hear from you!",
-  links: ["About Us", "Services", "Portfolios", "Solutions", "Contact Us", "Terms & Conditions"],
+  chennaiOffice: {
+    title: "Chennai Office",
+    name: "Rising Sun Globalized Firm",
+    address: "No. 92, Opp. Sameera New Vision Township, Chennai, Tamil Nadu, India - 600048.",
+    location: "https://maps.app.goo.gl/GXNQVjiwjJcYHTKS8"
+  },
+  branch: {
+    title: "Branch",
+    name: "Strategic Operations Centre, Hong Kong SAR."
+  },
+  links: ["About Us", "Services", "Portfolio", "Solutions", "Contact Us", "Terms & Conditions"],
   legal: ["Privacy Policy", "Cookie Policy", "Legal"],
   socials: ["in", "𝕏", "▶", "✉"],
 };
