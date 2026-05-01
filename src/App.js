@@ -12,11 +12,14 @@ import DigitalPage from "./components/DigitalPage";
 import CloudPage from "./components/CloudPage";
 import ITPage from "./components/ITPage";
 import DesignPage from "./components/DesignPage";
+import TransformationPage from "./components/TransformationPage";
 import PortfolioPage from "./components/PortfolioPage";
+import ContactUsPage from "./components/ContactUsPage";
 
 const ROUTE_MAP = {
   home: "/",
   about: "/about",
+  solutions: "/solutions",
   contact: "/contact",
   software: "/services/software",
   ai: "/services/ai",
@@ -24,6 +27,7 @@ const ROUTE_MAP = {
   cloud: "/services/cloud",
   it: "/services/it",
   design: "/services/design",
+  transformation: "/services/transformation",
   portfolio: "/portfolio",
 };
 
@@ -62,13 +66,15 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage onNavigate={navigate} />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/solutions" element={<ContactPage />} />
+          <Route path="/contact" element={<ContactUsPage />} />
           <Route path="/services/software" element={<SoftwarePage onNavigate={navigate} />} />
           <Route path="/services/ai" element={<AIPage onNavigate={navigate} />} />
           <Route path="/services/digital" element={<DigitalPage onNavigate={navigate} />} />
           <Route path="/services/cloud" element={<CloudPage onNavigate={navigate} />} />
           <Route path="/services/it" element={<ITPage onNavigate={navigate} />} />
           <Route path="/services/design" element={<DesignPage onNavigate={navigate} />} />
+          <Route path="/services/transformation" element={<TransformationPage onNavigate={navigate} />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="*" element={<LandingPage onNavigate={navigate} />} />
         </Routes>

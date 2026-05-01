@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { CONTACT } from "../data/siteData";
+import emailjs from "@emailjs/browser";
 
 const COUNTRY_CODES = [
   { code: "+1", country: "US", maxLen: 10 },
@@ -23,11 +23,14 @@ const COUNTRY_CODES = [
   { code: "+47", country: "NO", maxLen: 8 },
   { code: "+48", country: "PL", maxLen: 9 },
   { code: "+49", country: "DE", maxLen: 11 },
+  { code: "+51", country: "PE", maxLen: 9 },
   { code: "+52", country: "MX", maxLen: 10 },
+  { code: "+53", country: "CU", maxLen: 8 },
   { code: "+54", country: "AR", maxLen: 10 },
   { code: "+55", country: "BR", maxLen: 11 },
   { code: "+56", country: "CL", maxLen: 9 },
   { code: "+57", country: "CO", maxLen: 10 },
+  { code: "+58", country: "VE", maxLen: 10 },
   { code: "+60", country: "MY", maxLen: 10 },
   { code: "+61", country: "AU", maxLen: 9 },
   { code: "+62", country: "ID", maxLen: 12 },
@@ -42,16 +45,55 @@ const COUNTRY_CODES = [
   { code: "+90", country: "TR", maxLen: 10 },
   { code: "+91", country: "IN", maxLen: 10 },
   { code: "+92", country: "PK", maxLen: 10 },
+  { code: "+93", country: "AF", maxLen: 9 },
   { code: "+94", country: "LK", maxLen: 9 },
+  { code: "+95", country: "MM", maxLen: 9 },
+  { code: "+98", country: "IR", maxLen: 10 },
+  { code: "+212", country: "MA", maxLen: 9 },
+  { code: "+213", country: "DZ", maxLen: 9 },
+  { code: "+216", country: "TN", maxLen: 8 },
+  { code: "+218", country: "LY", maxLen: 9 },
+  { code: "+220", country: "GM", maxLen: 7 },
+  { code: "+221", country: "SN", maxLen: 9 },
+  { code: "+233", country: "GH", maxLen: 9 },
   { code: "+234", country: "NG", maxLen: 10 },
   { code: "+254", country: "KE", maxLen: 9 },
+  { code: "+255", country: "TZ", maxLen: 9 },
+  { code: "+256", country: "UG", maxLen: 9 },
+  { code: "+260", country: "ZM", maxLen: 9 },
+  { code: "+263", country: "ZW", maxLen: 9 },
   { code: "+351", country: "PT", maxLen: 9 },
+  { code: "+352", country: "LU", maxLen: 9 },
   { code: "+353", country: "IE", maxLen: 9 },
+  { code: "+358", country: "FI", maxLen: 10 },
+  { code: "+380", country: "UA", maxLen: 9 },
+  { code: "+381", country: "RS", maxLen: 9 },
+  { code: "+385", country: "HR", maxLen: 9 },
+  { code: "+386", country: "SI", maxLen: 8 },
   { code: "+420", country: "CZ", maxLen: 9 },
+  { code: "+421", country: "SK", maxLen: 9 },
+  { code: "+852", country: "HK", maxLen: 8 },
+  { code: "+853", country: "MO", maxLen: 8 },
+  { code: "+855", country: "KH", maxLen: 9 },
+  { code: "+856", country: "LA", maxLen: 9 },
   { code: "+880", country: "BD", maxLen: 10 },
+  { code: "+886", country: "TW", maxLen: 9 },
+  { code: "+960", country: "MV", maxLen: 7 },
+  { code: "+961", country: "LB", maxLen: 8 },
+  { code: "+962", country: "JO", maxLen: 9 },
+  { code: "+963", country: "SY", maxLen: 9 },
+  { code: "+964", country: "IQ", maxLen: 10 },
+  { code: "+965", country: "KW", maxLen: 8 },
   { code: "+966", country: "SA", maxLen: 9 },
+  { code: "+967", country: "YE", maxLen: 9 },
+  { code: "+968", country: "OM", maxLen: 8 },
   { code: "+971", country: "AE", maxLen: 9 },
   { code: "+972", country: "IL", maxLen: 9 },
+  { code: "+973", country: "BH", maxLen: 8 },
+  { code: "+974", country: "QA", maxLen: 8 },
+  { code: "+975", country: "BT", maxLen: 8 },
+  { code: "+976", country: "MN", maxLen: 8 },
+  { code: "+977", country: "NP", maxLen: 10 },
 ];
 
 const COUNTRY_MAP = Object.fromEntries(COUNTRY_CODES.map(c => [c.country, c]));
@@ -60,28 +102,54 @@ const UNIQUE_CODES = [...new Map(COUNTRY_CODES.map(c => [`${c.code}-${c.country}
 
 const MIN_PHONE_LEN = 6;
 
-const FIELDS = [
-  { name: "fullName", label: "Full Name", type: "text", placeholder: "Enter your full name" },
-  { name: "company", label: "Company", type: "text", placeholder: "Enter your company name" },
-  { name: "email", label: "Email Address", type: "email", placeholder: "Enter your email address" },
-  { name: "projectType", label: "Project Type", type: "select", placeholder: "Select project type" },
-  { name: "budget", label: "Budget Range", type: "text", placeholder: "Enter your budget range" },
-  { name: "timeline", label: "Preferred Timeline", type: "text", placeholder: "Enter your preferred timeline" },
-  { name: "details", label: "Project Details", type: "textarea", placeholder: "Describe your project requirements" },
+const EMAILJS_SERVICE_ID = "service_1p66e2s";
+const EMAILJS_TEMPLATE_ID = "template_fc8w0xk";
+const EMAILJS_PUBLIC_KEY = "Y5UQf8J9rN9FuwHM8";
+
+const INQUIRY_CATEGORIES = [
+  "AI & Intelligent Automation",
+  "Cloud Engineering & Migration",
+  "Digital Transformation Strategy",
+  "Enterprise App Development",
+  "Custom Software & Web Solutions",
+  "UI/UX Modernization",
+  "Managed IT & Customer Support",
+  "Others",
 ];
 
-export default function ContactForm() {
+const FIELDS = [
+  { name: "fullName", label: "Full Name", type: "text", placeholder: "e.g., John Doe" },
+  { name: "company", label: "Organization Name", type: "text", placeholder: "Enter your legal entity or company name" },
+  { name: "email", label: "Business Email", type: "email", placeholder: "e.g., name@company.com" },
+  { name: "projectType", label: "Inquiry Category", type: "select", placeholder: "Select the service you require" },
+  { name: "budget", label: "Estimated Investment", type: "text", placeholder: "e.g., $10k - $50k or 'To be discussed'" },
+  { name: "timeline", label: "Target Launch Date", type: "text", placeholder: "e.g., Q3 2026 or 'Immediate'" },
+  { name: "details", label: "Scope of Work", type: "textarea", placeholder: "Briefly describe your objectives, tech stack, or challenges." },
+];
+
+const TRUST_BADGES = [
+  "NDAs available upon request",
+  "Secure Data Encryption",
+  "Response within 24 business hours",
+];
+
+export default function ContactForm({ title }) {
   const [form, setForm] = useState({
     fullName: "", company: "", email: "", phone: "",
     countryCode: "IN", projectType: "", budget: "", timeline: "", details: "",
   });
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [snackbar, setSnackbar] = useState({ show: false, message: "", type: "" });
   const [loading, setLoading] = useState(false);
   const refs = useRef({});
+  const formRef = useRef(null);
 
   const selectedCountry = COUNTRY_MAP[form.countryCode] || COUNTRY_MAP["IN"];
   const maxLen = selectedCountry.maxLen;
+
+  const showSnackbar = (message, type) => {
+    setSnackbar({ show: true, message, type });
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -101,7 +169,7 @@ export default function ContactForm() {
     if (errors.phone) setErrors(prev => ({ ...prev, phone: "" }));
   };
 
-  const allFields = [...FIELDS.slice(0, 3), { name: "phone", label: "Phone Number" }, ...FIELDS.slice(3)];
+  const allFields = [...FIELDS.slice(0, 3), { name: "phone", label: "Contact Number" }, ...FIELDS.slice(3)];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -141,27 +209,29 @@ export default function ContactForm() {
     setLoading(true);
 
     try {
-      const submitData = { ...form, phone: `${selectedCountry.code} ${form.phone}` };
-      delete submitData.countryCode;
-      const response = await fetch('http://localhost:5000/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(submitData),
-      });
-      const result = await response.json();
-      if (response.ok && result.success) {
-        setSubmitted(true);
-        setTimeout(() => setSubmitted(false), 5000);
-        setForm(prev => ({
-          fullName: "", company: "", email: "", phone: "",
-          countryCode: prev.countryCode, projectType: "", budget: "", timeline: "", details: "",
-        }));
-      } else {
-        alert(result.message || 'Failed to send message. Please try again.');
-      }
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          fullName: form.fullName,
+          company: form.company,
+          email: form.email,
+          phone: `${selectedCountry.code} ${form.phone}`,
+          projectType: form.projectType,
+          budget: form.budget,
+          timeline: form.timeline,
+          details: form.details,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      showSnackbar("Your consultation request has been sent successfully!", "success");
+      setForm(prev => ({
+        fullName: "", company: "", email: "", phone: "",
+        countryCode: prev.countryCode, projectType: "", budget: "", timeline: "", details: "",
+      }));
     } catch (error) {
-      console.error('Error submitting form:', error);
-      alert('An error occurred. Please try again.');
+      console.error("EmailJS error:", error);
+      showSnackbar("Failed to send your request. Please try again.", "error");
     } finally {
       setLoading(false);
     }
@@ -179,7 +249,7 @@ export default function ContactForm() {
           className={errors[f.name] ? "input-error" : ""}
         >
           <option value="">{f.placeholder}</option>
-          {CONTACT.projectTypes.map(t => (
+          {INQUIRY_CATEGORIES.map(t => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
@@ -208,11 +278,22 @@ export default function ContactForm() {
     </div>
   );
 
+  const handleSnackbarClose = () => {
+    setSnackbar({ show: false, message: "", type: "" });
+  };
+
+  // Auto-dismiss after 4 seconds
+  React.useEffect(() => {
+    if (!snackbar.show) return;
+    const timer = setTimeout(() => setSnackbar({ show: false, message: "", type: "" }), 4000);
+    return () => clearTimeout(timer);
+  }, [snackbar.show]);
+
   return (
-    <section className="section form-section">
-      <h2>The Intelligence Form</h2>
-      {submitted && <div className="form-success">✓ Form submitted successfully!</div>}
-      <form className="intel-form" onSubmit={handleSubmit} noValidate>
+    <>
+      <section className="section form-section">
+        <h2>{title || "The Intelligence Form"}</h2>
+      <form className="intel-form" ref={formRef} onSubmit={handleSubmit} noValidate>
         <div className="form-row">
           {renderField(FIELDS[0])}
           {renderField(FIELDS[1])}
@@ -220,7 +301,7 @@ export default function ContactForm() {
         <div className="form-row">
           {renderField(FIELDS[2])}
           <div className="form-group">
-            <label>Phone Number</label>
+            <label>Contact Number</label>
             <div className={`phone-input-wrap${errors.phone ? " phone-input-error" : ""}`}>
               <select
                 name="countryCode"
@@ -237,7 +318,7 @@ export default function ContactForm() {
               <input
                 name="phone"
                 type="tel"
-                placeholder="Enter your mobile number"
+                placeholder="Enter mobile or office number"
                 value={form.phone}
                 onChange={handlePhoneChange}
                 maxLength={maxLen}
@@ -253,9 +334,23 @@ export default function ContactForm() {
         {renderField(FIELDS[5], true)}
         {renderField(FIELDS[6], true)}
         <button type="submit" className="btn-submit" disabled={loading}>
-          {loading ? 'Sending...' : 'Submit'}
+          {loading ? 'Sending...' : 'Request Consultation'}
         </button>
+        <div className="form-trust-badges">
+          {TRUST_BADGES.map((badge, i) => (
+            <span key={i} className="trust-badge">✓ {badge}</span>
+          ))}
+        </div>
       </form>
-    </section>
+      </section>
+
+      {snackbar.show && (
+        <div className={`custom-snackbar custom-snackbar-${snackbar.type}`}>
+          <span className="custom-snackbar-icon">{snackbar.type === "success" ? "✓" : "✕"}</span>
+          <span className="custom-snackbar-msg">{snackbar.message}</span>
+          <button className="custom-snackbar-close" onClick={handleSnackbarClose}>✕</button>
+        </div>
+      )}
+    </>
   );
 }

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { LANDING } from "../data/siteData";
 import ContactForm from "./ContactForm";
 
-function WhyCarousel({ items }) {
+function WhyCarousel({ items, descriptions }) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => setActive((p) => (p + 1) % items.length), 2500);
@@ -10,15 +10,23 @@ function WhyCarousel({ items }) {
   }, [items.length]);
 
   return (
-    <div className="why-carousel">
-      {items.map((item, i) => {
-        let cls = "why-carousel-item";
-        if (i === active) cls += " current";
-        else if (i === (active - 1 + items.length) % items.length) cls += " prev";
-        else if (i === (active + 1) % items.length) cls += " next";
-        else cls += " hidden";
-        return <div key={i} className={cls}>{item}</div>;
-      })}
+    <div className="why-two-col">
+      <div className="why-titles">
+        {items.map((item, i) => {
+          const diff = ((i - active + items.length) % items.length);
+          let cls = "why-title-item";
+          if (diff === 0) cls += " wt-current";
+          else if (diff === 1) cls += " wt-next";
+          else if (diff === items.length - 1) cls += " wt-prev";
+          else cls += " wt-hidden";
+          return <div key={i} className={cls}>{item}</div>;
+        })}
+      </div>
+      <div className="why-descs">
+        {descriptions.map((desc, i) => (
+          <div key={i} className={`why-desc-item${i === active ? ' active' : ''}`}>{desc}</div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -166,27 +174,35 @@ export default function LandingPage({ onNavigate }) {
           <div className="landing-hero-overlay" />
           <div
             className="landing-hero-glow-cursor"
-            style={{
-              left: `${mousePos.x}px`,
-              top: `${mousePos.y}px`
-            }}
+            style={{ left: `${mousePos.x}px`, top: `${mousePos.y}px` }}
           />
         </div>
-        <div className="landing-hero-content">
+
+        {/* Inner wrapper — fills 100vh, flex column, evenly spaced */}
+        <div className="landing-hero-inner">
+          {/* Badge */}
           <div className="landing-hero-badge">
             <span className="badge-dot"></span>
             <span>Engineering the Future of Your Business</span>
           </div>
-          <h1 className="landing-hero-title" data-text="WE RAISE">WE RAISE</h1>
-          <div className="landing-hero-you">
-            <span>Y</span>
-            <svg className="landing-hero-toggle" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="4" width="172" height="76" rx="38" stroke="#c9d1d9" strokeWidth="8" />
-              <circle cx="126" cy="42" r="28" fill="#c9d1d9" />
-            </svg>
-            <span>U</span>
+
+          {/* Main text */}
+          <div className="landing-hero-text-block">
+            <h1 className="landing-hero-title" data-text="WE RAISE">WE RAISE</h1>
+            <div className="landing-hero-you">
+              <span>Y</span>
+              <svg className="landing-hero-toggle" viewBox="0 0 180 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="172" height="76" rx="38" stroke="#c9d1d9" strokeWidth="8" />
+                <circle cx="126" cy="42" r="28" fill="#c9d1d9" />
+              </svg>
+              <span>U</span>
+            </div>
           </div>
+
+          {/* Subtitle */}
           <p className="landing-hero-sub">{d.hero.subtitle}</p>
+
+          {/* CTA */}
           <div className="landing-hero-cta-group">
             <button className="btn-hero-primary" onClick={() => onNavigate("contact")}>
               <span>Get a Strategy Call</span>
@@ -195,16 +211,20 @@ export default function LandingPage({ onNavigate }) {
               </svg>
             </button>
           </div>
+
+          {/* Scroll button */}
+          <button className="landing-hero-scroll" onClick={() => {
+            const next = document.querySelector('.landing-about');
+            if (next) next.scrollIntoView({ behavior: 'smooth' });
+          }}>
+            <span>SCROLL</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
+          </button>
         </div>
-        <div className="landing-hero-scroll" onClick={() => {
-          const next = document.querySelector('.landing-about');
-          if (next) next.scrollIntoView({ behavior: 'smooth' });
-        }}>
-          <span>SCROLL</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 5v14M19 12l-7 7-7-7" />
-          </svg>
-        </div>
+
+        {/* Marquee — pinned at very bottom */}
         <div className="landing-marquee">
           <div className="landing-marquee-track">
             <span>{d.hero.marquee}</span>
@@ -214,97 +234,64 @@ export default function LandingPage({ onNavigate }) {
       </section>
 
       {/* ── ABOUT SECTION ── */}
-      <section className="landing-about">
-        <div className="landing-about-overlay" style={{
-          backgroundImage: 'linear-gradient(to right, rgba(10,14,26,0.85) 0%, rgba(10,14,26,0.75) 50%, rgba(10,14,26,0.6) 100%), url(/assets/about-bg.png)',
+      <section
+        className="landing-about"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(10,14,26,0.75) 0%, rgba(10,14,26,0.85) 100%), url(/assets/about-bg.png)',
           backgroundSize: 'cover',
-          backgroundPosition: 'center, right center',
-          backgroundRepeat: 'no-repeat, no-repeat'
-        }} />
-        <div className="landing-about-container">
-          <div className="landing-about-content">
-            <ScrollReveal>
-              <div className="landing-about-label">About Us</div>
-            </ScrollReveal>
-            <ScrollReveal delay={200}>
-              <h2 className="landing-about-heading">
-                {d.about.heading.map((line, i) => (
-                  <React.Fragment key={i}>{line}<br /></React.Fragment>
-                ))}
-              </h2>
-            </ScrollReveal>
-            <ScrollReveal delay={400}>
-              <p className="landing-about-desc">{d.about.description}</p>
-            </ScrollReveal>
-          </div>
-          <ScrollReveal delay={600}>
-            <div className="landing-about-cta">
-              <button className="btn-know-more" onClick={() => onNavigate("about")}>
-                <span className="btn-text-default">Know More</span>
-                <span className="btn-text-hover">Let's Talk</span>
-              </button>
-            </div>
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="landing-about-inner">
+          <ScrollReveal>
+            <h2 className="landing-about-heading">
+              {d.about.heading.join(' ')}
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={200}>
+            <p className="landing-about-desc">{d.about.description}</p>
+          </ScrollReveal>
+          <ScrollReveal delay={400}>
+            <button className="btn-know-more" onClick={() => onNavigate("about")}>
+              <span className="btn-text-default">Know More</span>
+              <span className="btn-text-hover">Get a Strategy Call</span>
+            </button>
           </ScrollReveal>
         </div>
       </section>
 
       {/* ── SERVICES SECTION ── */}
-      <section className="landing-services">
+      <section className="landing-services" style={{
+        backgroundImage: `linear-gradient(rgba(9, 10, 56, 0.96) 0%, rgba(10,14,26,0.55) 100%), url(${d.serviceFeature.image})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+      }}>
         <div className="landing-services-container">
-          <div className="landing-services-inner">
-            <div className="landing-services-left">
-              <ScrollReveal>
-                <div className="landing-services-label">Our Services</div>
-              </ScrollReveal>
-              <ScrollReveal delay={200}>
-                <h2 className="landing-services-title">{d.whatWeDo.title}</h2>
-              </ScrollReveal>
-              <ScrollReveal delay={400}>
-                <div className="landing-services-features">
-                  {d.serviceFeature.features.map((feature, i) => (
-                    <p key={i} className="landing-services-feature-item">{feature}</p>
-                  ))}
-                </div>
-              </ScrollReveal>
-              <ScrollReveal delay={600}>
-                <div className="landing-services-cta landing-services-cta-desktop">
-                  <button className="btn-know-more" onClick={() => onNavigate("software")}>
-                    <span className="btn-text-default">Explore Services</span>
-                    <span className="btn-text-hover">Let's Talk</span>
-                  </button>
-                </div>
-              </ScrollReveal>
+          <ScrollReveal>
+            <h2 className="landing-services-title">{d.whatWeDo.title}</h2>
+          </ScrollReveal>
+          <ScrollReveal delay={200}>
+            <div className="landing-services-features">
+              {d.serviceFeature.features.map((feature, i) => (
+                <p key={i} className="landing-services-feature-item">
+                  <span className="feature-tick">&#10003;</span>{feature}
+                </p>
+              ))}
             </div>
-            <ScrollReveal delay={300}>
-              <div className="landing-services-right">
-                <img src={d.serviceFeature.image} alt="Our Services" />
-              </div>
-            </ScrollReveal>
-          </div>
-          <ScrollReveal delay={700}>
-            <div className="landing-services-cta landing-services-cta-mobile">
+          </ScrollReveal>
+          <ScrollReveal delay={300}>
+            <div className="landing-services-cta-center">
               <button className="btn-know-more" onClick={() => onNavigate("software")}>
                 <span className="btn-text-default">Explore Services</span>
-                <span className="btn-text-hover">Let's Talk</span>
+                <span className="btn-text-hover">Get a Strategy Call</span>
               </button>
             </div>
           </ScrollReveal>
-          
-          {/* Additional section below */}
-          <div className="landing-services-bottom-section">
-            <ScrollReveal delay={100}>
-              <h3 className="landing-services-bottom-title">
-                {d.serviceFeature.title[0]}<br />{d.serviceFeature.title[1]}
-              </h3>
-            </ScrollReveal>
-            <ScrollReveal delay={300}>
-              <p className="landing-services-bottom-desc">{d.serviceFeature.description}</p>
-            </ScrollReveal>
-          </div>
         </div>
       </section>
       {/* ── RECENT PROJECTS ── */}
-      <section className="landing-projects" >
+      <section className="landing-projects" style={{ display: "none" }}>
         <div className="landing-projects-overlay" />
         <ScrollReveal>
           <div className="landing-projects-header">
@@ -342,7 +329,7 @@ export default function LandingPage({ onNavigate }) {
           <div className="landing-projects-cta">
             <button className="btn-know-more" onClick={() => onNavigate("portfolio")}>
               <span className="btn-text-default">Explore More</span>
-              <span className="btn-text-hover">Let's Talk</span>
+              <span className="btn-text-hover">Get a Strategy Call</span>
             </button>
           </div>
         </ScrollReveal>
@@ -354,25 +341,19 @@ export default function LandingPage({ onNavigate }) {
         <div className="landing-why-container">
           <ScrollReveal>
             <div className="landing-why-header">
-              <div className="section-label">Why Choose Us</div>
               <h2 className="landing-why-title">{d.whyChoose.title}</h2>
             </div>
           </ScrollReveal>
           <ScrollReveal delay={400}>
             <div className="landing-why-content">
-              <div className="landing-why-left">
-                <WhyCarousel items={d.whyChoose.rotatingItems} />
-              </div>
-              <div className="landing-why-right">
-                <p className="landing-why-desc">{d.whyChoose.description}</p>
-              </div>
+              <WhyCarousel items={d.whyChoose.rotatingItems} descriptions={d.whyChoose.description} />
             </div>
           </ScrollReveal>
           <ScrollReveal delay={600}>
             <div className="landing-why-cta">
               <button className="btn-know-more" onClick={() => onNavigate("about")}>
                 <span className="btn-text-default">Explore More</span>
-                <span className="btn-text-hover">Let's Talk</span>
+                <span className="btn-text-hover">Get a Strategy Call</span>
               </button>
             </div>
           </ScrollReveal>
@@ -384,7 +365,6 @@ export default function LandingPage({ onNavigate }) {
         <div className="landing-tech-container">
           <ScrollReveal>
             <div className="landing-tech-header">
-              <div className="section-label">Technology Stack</div>
               <h2 className="landing-tech-title">{d.techEcosystem.title}</h2>
             </div>
           </ScrollReveal>
@@ -402,7 +382,7 @@ export default function LandingPage({ onNavigate }) {
       </section>
 
       {/* ── TEAM ── */}
-      <section className="landing-team">
+      <section className="landing-team" style={{ display: "none" }}>
         <div className="landing-team-container">
           <ScrollReveal>
             <div className="landing-team-header">

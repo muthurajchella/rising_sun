@@ -98,7 +98,6 @@ export default function AboutPage() {
         <div className="approach-grid">
           {d.approach.steps.map((step, i) => (
             <div key={i} className={`approach-card${i % 2 !== 0 ? " offset" : ""}`}>
-              <span className="approach-num">{step.num}</span>
               <h3>{step.title}</h3>
               <p>{step.desc}</p>
               <span className="approach-icon">{step.icon}</span>
@@ -108,26 +107,18 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="landing-team">
+      <section className="landing-team" style={{ display: "none" }}>
         <div className="landing-team-container">
           <div className="landing-team-header">
             <p className="landing-team-label">{d.team.label}</p>
             <h2 className="landing-team-title">{d.team.title}</h2>
+            <p className="landing-team-subtitle">{d.team.subtitle}</p>
           </div>
           <TeamCarousel members={LANDING.team.members} />
         </div>
       </section>
 
-      {/* Testimonials — commented out for now */}
-      {/* <section className="testi-section">
-        <div className="testi-container">
-          <div className="testi-header">
-            <div className="section-label">Testimonials</div>
-            <h2 className="testi-title">Trusted to Deliver</h2>
-          </div>
-          <TestimonialCarousel items={TESTIMONIALS} />
-        </div>
-      </section> */}
+      {/* Testimonials — commented out, will apply later */}
 
       <ContactForm />
     </>

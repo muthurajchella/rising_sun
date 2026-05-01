@@ -59,15 +59,19 @@ export default function Navbar({ currentPage, onNavigate }) {
                 onMouseLeave={closeDropdown}
               >
                 <div className="dropdown-arrow" />
-                {SERVICE_DROPDOWN.map((s) => (
-                  <div
-                    key={s.id}
-                    className={`dropdown-item ${currentPage === s.id ? "active" : ""}`}
-                    onClick={() => go(s.id)}
-                  >
-                    {s.label}
-                  </div>
-                ))}
+                <p className="dropdown-heading">Our Services</p>
+                <div className="dropdown-grid">
+                  {SERVICE_DROPDOWN.map((s) => (
+                    <div
+                      key={s.id}
+                      className={`dropdown-item ${currentPage === s.id ? "active" : ""}`}
+                      onClick={() => go(s.id)}
+                    >
+                      <span className="dropdown-item-icon">{s.icon}</span>
+                      <span className="dropdown-item-label">{s.label}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </li>
@@ -80,21 +84,28 @@ export default function Navbar({ currentPage, onNavigate }) {
           <li
             className={`nav-item ${currentPage === "portfolio" ? "active" : ""}`}
             onClick={() => go("portfolio")}
+            style={{ display: "none" }}
           >
             <span>Portfolios</span>
+          </li>
+          <li
+            className={`nav-item ${currentPage === "solutions" ? "active" : ""}`}
+            onClick={() => go("solutions")}
+          >
+            <span>Solutions</span>
           </li>
           <li
             className={`nav-item ${currentPage === "contact" ? "active" : ""}`}
             onClick={() => go("contact")}
           >
-            <span>Solutions</span>
+            <span>Contact Us</span>
           </li>
         </ul>
 
         {/* CTA */}
         <button className="btn-know-more desktop-cta" onClick={() => go("contact")}>
-          <span className="btn-text-default">Let's Talk</span>
-          <span className="btn-text-hover">Let's Talk</span>
+          <span className="btn-text-default">Get a Strategy Call</span>
+          <span className="btn-text-hover">Get a Strategy Call</span>
         </button>
 
         {/* Hamburger */}
@@ -130,16 +141,19 @@ export default function Navbar({ currentPage, onNavigate }) {
               </ul>
             )}
           </li>
-          <li className="mobile-nav-item">
+          <li className="mobile-nav-item" style={{ display: "none" }}>
             <span className={`mobile-nav-link ${currentPage === "portfolio" ? "active" : ""}`} onClick={() => go("portfolio")}>Portfolios</span>
+          </li>
+          <li className="mobile-nav-item">
+            <span className={`mobile-nav-link ${currentPage === "solutions" ? "active" : ""}`} onClick={() => go("solutions")}>Solutions</span>
           </li>
           <li className="mobile-nav-item">
             <span className={`mobile-nav-link ${currentPage === "contact" ? "active" : ""}`} onClick={() => go("contact")}>Contact Us</span>
           </li>
         </ul>
         <button className="btn-know-more mobile-cta" onClick={() => go("contact")}>
-          <span className="btn-text-default">Let's Talk</span>
-          <span className="btn-text-hover">Let's Talk</span>
+          <span className="btn-text-default">Get a Strategy Call</span>
+          <span className="btn-text-hover">Get a Strategy Call</span>
         </button>
       </div>
     </nav>

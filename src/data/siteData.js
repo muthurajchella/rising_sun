@@ -9,12 +9,13 @@ export const NAV_ITEMS = [
 ];
 
 export const SERVICE_DROPDOWN = [
-  { id: "software", label: "Software Engineering" },
-  { id: "ai", label: "AI & Data Solutions" },
-  { id: "it", label: "IT Services & Support" },
-  { id: "digital", label: "Digital Transformation" },
-  { id: "cloud", label: "Cloud & Infrastructure" },
-  { id: "design", label: "Graphic & UI/UX Design" },
+  { id: "ai", label: "AI & Intelligent Automation", icon: "🤖" },
+  { id: "cloud", label: "Cloud Architecture & DevOps", icon: "☁️" },
+  { id: "design", label: "Digital Product Design", icon: "🎨" },
+  { id: "software", label: "Enterprise Software Engineering", icon: "⚙️" },
+  { id: "it", label: "Data Strategy & Analytics", icon: "📊" },
+  { id: "digital", label: "Cybersecurity & Risk Mitigation", icon: "🛡️" },
+  { id: "transformation", label: "Digital Transformation Strategy", icon: "🔄" },
 ];
 
 export const LANDING = {
@@ -27,7 +28,7 @@ export const LANDING = {
   about: {
     label: "About us",
     heading: ["Empowering the", "Global Digital", "Frontier"],
-    description: "At Rising Sun Globalized Firm, we don't just build software—we engineer the future. With over a decade of expertise, we serve as the technical backbone for ambitious brands worldwide. From the complexities of AI-driven intelligence to the rigors of enterprise cybersecurity, our mission is to provide the stability and innovation required to lead in a hyper-connected world. We bridge the gap between visionary ideas and global-scale execution.",
+    description: "At Rising Sun Globalized Firm, we don\u2019t just build software\u2014we engineer the future. With over a decade of expertise, we serve as the technical backbone for ambitious brands worldwide. From the complexities of AI-driven intelligence to the rigors of enterprise cybersecurity, our mission is to provide the stability and innovation required to lead in a hyper-connected world. We bridge the gap between visionary ideas and global-scale execution.",
   },
   whatWeDo: {
     label: "Services",
@@ -39,8 +40,11 @@ export const LANDING = {
     description: "We transform technical complexity into your competitive advantage. Rising Sun provides the end-to-end expertise required to build, secure, and scale your global operations.",
     features: [
       "Global-Ready Scalability: Our solutions are designed to handle millions of users across multiple time zones without a glitch.",
-      "10+ Years of Precision: A decade of experience in digital transformation means we've seen every challenge—and solved them all.",
-      "Zero-Trust Security: We integrate security into the very first line of code, not as an afterthought."
+      "Built for the AI-First Era: We bypass legacy limitations to architect intelligence-native ecosystems for the modern global enterprisel.",
+      "Zero-Trust Security: We integrate security into the very first line of code, not as an afterthought.",
+      "Strategic Solutions for a Digital-First World.",
+      "We transform technical complexity into your competitive advantage. Rising Sun provides the end-to-end expertise required to build, secure, and scale your global operations.",
+      "We empower global enterprises to outpace the competition by integrating the world's most advanced App Development, Digital Transforamaion, Cloud Architectures and Artificial Intelligence. At Rising Sun, we don't just solve IT problems; we build intelligent, self-scaling ecosystems that turn your data into your greatest asset."
     ],
     image: "/assets/services-banner.png",
   },
@@ -50,20 +54,22 @@ export const LANDING = {
     projects: [
       { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
       { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
-      // { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
-      // { title: "Street-Smart Digital Ecosystem", desc: "Transforming Urban Spaces into Intelligent Advertising Networks", tag: "#webdesign", image: "/assets/project-banner.png" },
     ],
   },
   whyChoose: {
     label: "Solutions",
     title: "Why choose Rising sun",
-    rotatingItems: ["Global Expertise", "Intelligent Automation", "Scalable Enterprise Solutions", "Secure Infrastructure"],
-    description: "Presence in 40+ countries with deep understanding of regional markets and international regulations.",
+    rotatingItems: [
+      "Global Expertise",
+      "Intelligent Automation",
+      "Scalable Enterprise Solutions",
+    ],
+    description: ["Our borderless operational reach ensures that Rising Sun clients benefit from a follow-the-sun development model and localized support in every corner of the globe.", "We transcend basic automation by engineering self-evolving cognitive ecosystems. By integrating the latest in AI and agentic workflows, we eliminate operational friction and unlock unprecedented levels of enterprise productivity.", "We build for tomorrow's scale. Our architectures are engineered for extreme resilience and infinite scalability, ensuring your digital infrastructure remains performant as you capture new market opportunities across continents."],
   },
   techEcosystem: {
     label: "Frameworks",
     title: "Our Technology Ecosystem",
-    description: "We empower global enterprises to outpace the competition by integrating the world's most advanced App Development, Digital Transformation, Cloud Architectures and Artificial Intelligence. At Rising Sun, we don't just solve IT problems; we build intelligent, self-scaling ecosystems that turn your data into your greatest asset",
+    description: "We leverage a curated suite of industry-leading technologies, engineered for absolute reliability and infinite global scalability.",
     tools: [
       { name: "PS", image: "/assets/tech/ps.png" },
       { name: "AI", image: "/assets/tech/ai.png" },
@@ -116,34 +122,35 @@ export const LANDING = {
 
 export const ABOUT = {
   hero: {
-    label: "About us",
+    label: "The Standard for Global Intelligence",
     heading: ["Know about our", "digital agency"],
     description:
-      "Rising Sun Globalized Firm is dedicated to the dawn of global intelligence and the new path of digital transformation for enterprises worldwide. By combining innovative technology solutions with a global perspective, we deliver scalable IT solutions that empower businesses to lead in a connected world.",
+      "Rising Sun Globalized Firm was founded to challenge the status quo of traditional IT consulting. In a world where technology moves faster than corporate bureaucracy, we provide the agility, precision, and high-level engineering required for true digital evolution. From our strategic hubs in Chennai and Hong Kong, we deliver a localized perspective with a global impact, ensuring your infrastructure is as ambitious as your vision.",
   },
   vision: {
-    icon: "🌐",
+    icon: "\ud83c\udf10",
     title: "Our Vision",
-    text: "RISING SUN Globalized Firm is dedicated to the dawn of global intelligence and the new path of digital transformation for enterprises worldwide.",
+    text: "Rising Sun Globalized Firm is committed to architecting the next era of enterprise intelligence. We exist to simplify technical complexity and catalyze digital evolution for ambitious organizations on a global scale.",
   },
   visionCard: {
-    icon: "🌐",
-    title: "Global Leadership",
-    text: "To be the world's most trusted partner in digital transformation, connecting enterprises across continents with intelligent infrastructure.",
+    icon: "\ud83c\udf10",
+    title: "Global Operational Excellence",
+    text: "To become the definitive partner for cross-border digital transformation, bridging continents with resilient, high-availability infrastructure and autonomous AI ecosystems.",
   },
   approach: {
-    title: "Our Approach",
-    subtitle: "A proven methodology that combines strategic thinking, technical excellence, and unwavering commitment to client success.",
+    title: "The Rising Sun Methodology",
+    subtitle: "Our proven methodology integrates high-level architectural foresight with agile execution to ensure your enterprise remains at the vanguard of digital innovation.",
     steps: [
-      { num: "01", title: "Listen & Understand", desc: "Deep discovery sessions to understand your business challenges, goals, and unique market position.", icon: "🎯" },
-      { num: "02", title: "Strategic Design", desc: "Crafting innovative solutions with global best practices, scalable architectures, and future-proof technologies.", icon: "💡" },
-      { num: "03", title: "Agile Implementation", desc: "Iterative development with continuous feedback, minimal disruption, and transparent communication throughout.", icon: "✍️" },
-      { num: "04", title: "Continuous Optimization", desc: "Ongoing monitoring, performance tuning, and strategic enhancements to keep you ahead.", icon: "🚀" },
+      { num: "01", title: "Root Cause Analysis (RCA)", desc: "We conduct comprehensive technical audits to align your legacy infrastructure with global market demands. We translate your business vision into a scalable, high-performance architectural roadmap.", icon: "\ud83c\udfaf" },
+      { num: "02", title: "Strategic Architecture", desc: "We engineer bespoke, cloud-native frameworks designed for high-availability and extreme scale. Our architectures prioritize modularity and security, ensuring your digital infrastructure remains resilient as your enterprise evolves.", icon: "\ud83d\udca1" },
+      { num: "03", title: "High-Velocity Execution", desc: "Leveraging our dual-hub operations in Chennai and Hong Kong, we employ a \u201cFollow-the-Sun\u201d model (Agility). This ensures continuous momentum, rapid deployment, and a significantly reduced time-to-market.", icon: "\u270d\ufe0f" },
+      { num: "04", title: "Lifecycle Optimization", desc: "We provide 24/7 technical oversight and AI-driven telemetry to ensure peak system health. We don\u2019t just maintain your assets; we evolve them to maintain your competitive edge.", icon: "\ud83d\ude80" },
     ],
   },
   team: {
     label: "OUR TEAM",
-    title: "A Team of Rising Sun",
+    title: "The Strategic Leadership",
+    subtitle: "A global collective of strategists, engineers, and visionaries dedicated to engineering the future of enterprise intelligence.",
     members: [
       { name: "Daniel Reyes", role: "CEO", image: "/assets/team/DanielReyes.png" },
       { name: "Michael Tanaka", role: "CTO", image: "/assets/team/MichaelTanaka.png" },
@@ -155,103 +162,108 @@ export const ABOUT = {
 
 export const SOFTWARE = {
   hero: {
-    category: "Software Development",
-    title: "Global Enterprise Software Development",
+    category: "Enterprise Software Engineering",
+    title: "High-Performance Engineering for Complex Needs",
     description:
-      "We design and develop scalable, secure, and intuitive custom software tailored to complex enterprise needs. Leveraging cutting-edge stacks like Python, Java, JavaScript, we deliver powerful applications that operate seamlessly across borders and devices.",
+      "Design Systems & Prototyping: Developing scalable, modular design libraries that ensure visual consistency across all enterprise platforms and devices.",
     image: "/assets/softwareDev.png",
   },
-  solutions: [
-    { num: "01", label: "Web Development", active: true },
-    { num: "02", label: "WordPress Customization" },
-    { num: "03", label: "Web UX/UI" },
-    { num: "04", label: "Website Migration" },
-    { num: "05", label: "Shopify Customization" },
+  pillars: [
+    { icon: "\u2699\ufe0f", title: "Custom SaaS Development", desc: "Building scalable platforms with modern stacks (Java, Node, Python, Go)." },
+    { icon: "\ud83d\udd04", title: "Legacy Refactoring", desc: "Modernizing old codebases into fast, cloud-native apps." },
+    { icon: "\ud83d\udd17", title: "API Ecosystems", desc: "Engineering secure bridges between your internal systems." },
+    { icon: "\ud83d\udcf1", title: "Web & Next-Gen Mobile Development", desc: "High-performance web applications & Native and Cross-Platform applications (iOS & Android)." },
   ],
-  solutionPreview: {
-    image: "/assets/webDev.png",
-    title: "Web Development",
-    desc: "Fast, scalable, custom websites built to perform. Designed with code that's clean, secure, and optimized.",
-  },
 };
 
 export const AI = {
   hero: {
-    category: "AI Development",
-    title: "AI & Data Intelligence",
+    category: "AI & Intelligent Automation",
+    title: "Architecting Tomorrow's Intelligence.",
     description:
-      "Capitalize on the dawn of global intelligence. We integrate Advanced AI, Machine Learning models, and predictive analytics to transform your raw data into actionable business foresight. We build intelligence engines that autonomously solve complex tasks and drive smarter decision-making.",
+      "We deploy cutting-edge AI solutions that transform how enterprises operate, decide, and scale.",
     image: "/assets/AIDev.png",
   },
   capabilities: [
-    { icon: "🧠", title: "Machine Learning", desc: "Custom ML models trained on your data for predictive insights and intelligent automation." },
-    { icon: "📊", title: "Data Analytics", desc: "Transform raw data into actionable business intelligence dashboards and reports." },
-    { icon: "🤖", title: "AI Automation", desc: "Intelligent process automation that reduces costs, errors, and operational overhead." },
-    { icon: "💬", title: "NLP & Chatbots", desc: "Natural language processing solutions for customer engagement and support." },
+    { icon: "\ud83e\udde0", title: "Generative AI Integration", desc: "Custom LLM deployments and secure internal AI agents." },
+    { icon: "\ud83e\udd16", title: "Agentic Workflows", desc: "Automating complex business logic with autonomous AI." },
+    { icon: "\ud83d\udcca", title: "Machine Learning Models", desc: "Predictive analytics for market trend forecasting." },
+    { icon: "\ud83d\udd17", title: "MCP Task Integration", desc: "Expanding AI & Intelligent Automation to include MCP Task integration for enterprise workflows." },
   ],
 };
 
 export const DIGITAL = {
   hero: {
-    category: "Digital Transformation",
-    title: "Digital Transformation Consulting",
+    category: "Cybersecurity & Risk Mitigation",
+    title: "Security-by-Design for Digital Assets",
     description:
-      "We help global enterprises define their new path of transformation. Our consultants identify inefficiencies, leverage emerging technologies, and build a cohesive digital roadmap that aligns with your core business goals, ensuring long-term scalability and market leadership.",
+      "We embed security into every layer of your digital infrastructure, ensuring your enterprise stays protected against evolving threats.",
     image: "/assets/digitalTran.png",
   },
-  steps: [
-    { num: "01", title: "Assessment", desc: "Deep-dive analysis of current processes, technology stack, and market position.", icon: "🔍" },
-    { num: "02", title: "Strategy", desc: "Crafting a digital roadmap aligned with business goals and industry trends.", icon: "📋" },
-    { num: "03", title: "Implementation", desc: "Agile execution with continuous feedback loops and minimal disruption.", icon: "⚡" },
-    { num: "04", title: "Optimization", desc: "Ongoing monitoring, performance tuning, and strategic enhancements.", icon: "📈" },
+  pillars: [
+    { icon: "\ud83d\udee1\ufe0f", title: "Threat Intelligence", desc: "Proactive monitoring and vulnerability assessments." },
+    { icon: "\ud83d\udd10", title: "Zero-Trust Architecture", desc: "Implementing rigorous identity and access management." },
+    { icon: "\ud83d\udccb", title: "Compliance Governance", desc: "Ensuring your tech meets global standards (GDPR, ISO)." },
   ],
 };
 
 export const CLOUD = {
   hero: {
-    category: "Cloud Services",
-    title: "Cloud Infrastructure & Multi-Cloud Services",
+    category: "Cloud Architecture & DevOps",
+    title: "Resilient Infrastructure for Global Scaling",
     description:
-      "We architect and manage robust cloud environments that scale with your global ambition. Whether you require a private, public (AWS, Azure, GCP), or multi-cloud strategy, our experts ensure cost-efficiency, resource elasticity, and maximum agility for your critical operations.",
+      "We architect and manage robust cloud environments that scale with your global ambition.",
     image: "/assets/cloudDev.png",
   },
   platforms: [
-    { icon: "☁️", name: "AWS", desc: "Amazon Web Services architecture, migration, and managed services." },
-    { icon: "🔷", name: "Azure", desc: "Microsoft Azure cloud solutions for enterprise workloads." },
-    { icon: "🌐", name: "GCP", desc: "Google Cloud Platform for data-intensive and AI-driven applications." },
-    { icon: "🔗", name: "Multi-Cloud", desc: "Hybrid and multi-cloud strategies for maximum flexibility and resilience." },
+    { icon: "\u2601\ufe0f", name: "Cloud Migration", desc: "Seamless transition to AWS, Azure, or Google Cloud." },
+    { icon: "\ud83d\udd37", name: "Hybrid & Multi-Cloud", desc: "Designing for 99.99% uptime and zero-latency." },
+    { icon: "\u2699\ufe0f", name: "Infrastructure as Code (IaC)", desc: "Automating deployment for high-velocity growth." },
   ],
 };
 
 export const IT = {
   hero: {
-    category: "IT Services & Support",
-    title: "Global Managed IT Services & Support",
+    category: "Data Strategy & Analytics",
+    title: "Engineering Data Intelligence for the Modern Enterprise",
     description:
-      "Ensure optimal, 24/7 technical operations with our dedicated managed services. We provide continuous infrastructure monitoring, technical support across all global time zones, and predictive maintenance, giving you the peace of mind to focus on global scaling.",
+      "We turn your raw data into your most powerful strategic asset through governance, predictive modeling, and real-time intelligence.",
     image: "/assets/ITdev.png",
   },
   offerings: [
-    { icon: "🛡️", title: "24/7 Monitoring", desc: "Round-the-clock infrastructure monitoring and incident response." },
-    { icon: "🔧", title: "Help Desk Support", desc: "Multi-tier technical support across all global time zones." },
-    { icon: "⚙️", title: "Infrastructure Management", desc: "Server, network, and database administration and optimization." },
-    { icon: "🔒", title: "Cybersecurity", desc: "Zero-trust architectures, penetration testing, and compliance." },
+    { icon: "\ud83d\uddc4\ufe0f", title: "Data Governance & Architecture", desc: "We design secure, scalable data lakes and warehouses that ensure \u201cSingle Source of Truth\u201d integrity across your entire global operation." },
+    { icon: "\ud83d\udcca", title: "Predictive Analytics & Modeling", desc: "Utilizing advanced statistical algorithms to forecast market shifts, consumer behavior, and operational risks before they manifest." },
+    { icon: "\ud83d\udcc8", title: "Automated Business Intelligence (BI)", desc: "Implementation of real-time, high-fidelity dashboards that translate complex datasets into actionable executive insights." },
   ],
 };
 
 export const DESIGN = {
   hero: {
-    category: "Design Services",
-    title: "Graphic & UI/UX Design",
+    category: "Digital Product Design",
+    title: "Engineering Intuition into Enterprise Intelligence.",
     description:
-      "Ensure impactful and user-centric digital experiences with our integrated design services. We combine high-quality visual design with intuitive UX strategies to create engaging, consistent, and scalable digital products.",
+      "We craft digital experiences that are as intelligent as they are beautiful, ensuring every interaction drives business value.",
     image: "/assets/UXdev.png",
   },
   services: [
-    { icon: "🎨", title: "UI/UX Design", desc: "User-centered interface design that delights and converts." },
-    { icon: "✏️", title: "Brand Identity", desc: "Logo, typography, color systems, and brand guidelines." },
-    { icon: "📱", title: "Responsive Design", desc: "Pixel-perfect designs optimized for every screen size." },
-    { icon: "🖼️", title: "Graphic Design", desc: "Marketing collateral, social media assets, and illustrations." },
+    { icon: "\ud83c\udfa8", title: "User Experience (UX) Architecture", desc: "Conducting behavioral research and wireframing to map seamless, friction-free user journeys." },
+    { icon: "\u270f\ufe0f", title: "High-Fidelity UI Design", desc: "Crafting sophisticated, modern interfaces that reflect your brand's global authority and technical precision." },
+    { icon: "\ud83d\udcf1", title: "Design Systems & Prototyping", desc: "Developing scalable, modular design libraries that ensure visual consistency across all enterprise platforms and devices." },
+  ],
+};
+
+export const TRANSFORMATION = {
+  hero: {
+    category: "Digital Transformation Strategy",
+    title: "Navigating the Evolution of Global Commerce",
+    description:
+      "We guide enterprises through the complexities of digital evolution with strategic clarity and technical precision.",
+    image: "/assets/digitalTran.png",
+  },
+  pillars: [
+    { icon: "\ud83d\udd04", title: "Legacy Modernization Roadmap", desc: "A calculated approach to refactoring outdated systems into high-performance, cloud-native environments without disrupting core operations." },
+    { icon: "\u2699\ufe0f", title: "Operational Process Automation", desc: "Identifying workflows that drain resources and implementing intelligent automation to maximize human capital." },
+    { icon: "\ud83c\udf10", title: "Digital Ecosystem Orchestration", desc: "Integrating your CRM, ERP, and proprietary tools into a seamless, interoperable ecosystem that operates flawlessly across borders." },
   ],
 };
 
@@ -280,28 +292,75 @@ export const TESTIMONIALS = [
 
 export const CONTACT = {
   label: "Get In Touch",
-  heading: ["Let's Get to Work On", "Your Next Big Idea"],
+  heading: ["Enterprise Solutions for", "a Connected World"],
+  subheading: "Custom-engineered technical roadmaps designed for performance and interoperability.",
   projectTypes: [
     "Web Development", "Mobile App", "UI/UX Design", "Cloud Infrastructure",
     "AI & Data", "Cybersecurity", "Digital Transformation", "Other",
   ],
+  solutions: [
+    {
+      title: "Artificial Intelligence & Data Strategy",
+      tagline: "Transforming raw data into your company\u2019s most valuable asset.",
+      items: [
+        { label: "Automation Solutions", desc: "Streamline operations with custom LLMs and Generative AI." },
+        { label: "Predictive Insights", desc: "Anticipate market shifts using advanced machine learning models." },
+        { label: "Data Governance", desc: "Secure, global-scale data warehousing and management." },
+      ],
+    },
+    {
+      title: "Cloud Modernization & Scaling",
+      tagline: "Zero-downtime infrastructure for global availability.",
+      items: [
+        { label: "Hybrid & Multi-Cloud", desc: "Architecting resilient systems across AWS, Azure, and Google Cloud." },
+        { label: "Cloud-Native Development", desc: "Building apps that scale automatically as you grow." },
+        { label: "Cost Optimization", desc: "Reducing your monthly cloud spend while increasing performance." },
+      ],
+    },
+    {
+      title: "Digital Transformation & Strategy",
+      tagline: "Evolving your business for the digital age.",
+      items: [
+        { label: "Legacy Modernization", desc: "Upgrading your old systems to modern, fast, and secure platforms." },
+        { label: "UX/UI Innovation", desc: "Designing intuitive interfaces that increase user retention and satisfaction." },
+      ],
+    },
+    {
+      title: "The MCP Advantage (Model Context Protocol) \u00b7 AI Interoperability",
+      tagline: "",
+      items: [
+        { label: "Seamless AI Interoperability", desc: "We implement MCP frameworks to securely integrate AI agents with disparate data sources, ensuring unified intelligence across your organization." },
+        { label: "Context-Aware Architectures", desc: "Utilizing MCP to provide AI models with secure, real-time access to local and remote environments, significantly reducing latency and hallucinations." },
+        { label: "Bespoke Server Development", desc: "Engineering custom MCP servers to bridge legacy infrastructure with modern AI interfaces, future-proofing your technical stack." },
+      ],
+    },
+  ],
+  supportNote: "With strategic hubs in Chennai and Hong Kong, we provide 24/7 technical oversight and localized expertise for clients across Asia, Europe, and the Americas.",
+  formTitle: "Global Inquiries",
 };
 
 export const FOOTER_DATA = {
   email: "ramesh@risingsunglobal.tech",
-  cta: "Let's build something",
-  ctaDesc: "If you would like to know more about our services, we'd love to hear from you!",
-  chennaiOffice: {
-    title: "Chennai Office",
-    name: "Rising Sun Globalized Firm",
-    address: "No. 92, Opp. Sameera New Vision Township, Chennai, Tamil Nadu, India - 600048.",
+  phones: ["+852 6220 5431", "+91 99404 83441"],
+  cta: "Scale Your Vision Globally",
+  hongKong: {
+    title: "Hong Kong",
+    name: "Strategic Operations Centre",
+    address: "No. 82, Samera New Vision, Hong Kong SAR.",
     location: "https://maps.app.goo.gl/GXNQVjiwjJcYHTKS8"
   },
-  branch: {
-    title: "Branch",
-    name: "Strategic Operations Centre, Hong Kong SAR."
+  chennai: {
+    title: "Chennai",
+    name: "Development Center",
+    address: "No. 82, Samera New Township, Tamil Media, India - 820018.",
+    location: "https://maps.app.goo.gl/GXNQVjiwjJcYHTKS8"
   },
   links: ["About Us", "Services", "Portfolio", "Solutions", "Contact Us", "Terms & Conditions"],
   legal: ["Privacy Policy", "Cookie Policy", "Legal"],
-  socials: ["in", "𝕏", "▶", "✉"],
+  socials: [
+    { icon: "in", label: "LinkedIn" },
+    { icon: "\ud835\udd4f", label: "X" },
+    { icon: "\u25b6", label: "YouTube" },
+    { icon: "\u2709", label: "Email" },
+  ],
 };
