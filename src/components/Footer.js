@@ -43,10 +43,6 @@ export default function Footer({ onNavigate }) {
           <div className="footer-hub">
             <p className="footer-hub-name">{FOOTER_DATA.hongKong.title}</p>
             <p className="footer-hub-detail">{FOOTER_DATA.hongKong.name}</p>
-            <p className="footer-hub-detail">{FOOTER_DATA.hongKong.address}</p>
-            <a href={FOOTER_DATA.hongKong.location} target="_blank" rel="noopener noreferrer" className="footer-location-link">
-              View Location →
-            </a>
           </div>
           <div className="footer-hub">
             <p className="footer-hub-name">{FOOTER_DATA.chennai.title}</p>
@@ -85,11 +81,6 @@ export default function Footer({ onNavigate }) {
         <span className="footer-copyright">
           © 2026 Rising Sun Globalized Firm <span className="copyright-sep"> · </span>All rights reserved.
         </span>
-        <div className="footer-legal">
-          {FOOTER_DATA.legal.map((l) => (
-            <span key={l} onClick={() => handleLegalClick(l)}>{l}</span>
-          ))}
-        </div>
       </div>
 
       <TermsDialog open={termsOpen} onClose={() => setTermsOpen(false)} />

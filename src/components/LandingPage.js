@@ -205,7 +205,7 @@ export default function LandingPage({ onNavigate }) {
           {/* CTA */}
           <div className="landing-hero-cta-group">
             <button className="btn-hero-primary" onClick={() => onNavigate("contact")}>
-              <span>Get a Strategy Call</span>
+              <span>Get Started</span>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -254,7 +254,7 @@ export default function LandingPage({ onNavigate }) {
           <ScrollReveal delay={400}>
             <button className="btn-know-more" onClick={() => onNavigate("about")}>
               <span className="btn-text-default">Know More</span>
-              <span className="btn-text-hover">Get a Strategy Call</span>
+              <span className="btn-text-hover">Get Started</span>
             </button>
           </ScrollReveal>
         </div>
@@ -284,7 +284,7 @@ export default function LandingPage({ onNavigate }) {
             <div className="landing-services-cta-center">
               <button className="btn-know-more" onClick={() => onNavigate("software")}>
                 <span className="btn-text-default">Explore Services</span>
-                <span className="btn-text-hover">Get a Strategy Call</span>
+                <span className="btn-text-hover">Get Started</span>
               </button>
             </div>
           </ScrollReveal>
@@ -329,7 +329,7 @@ export default function LandingPage({ onNavigate }) {
           <div className="landing-projects-cta">
             <button className="btn-know-more" onClick={() => onNavigate("portfolio")}>
               <span className="btn-text-default">Explore More</span>
-              <span className="btn-text-hover">Get a Strategy Call</span>
+              <span className="btn-text-hover">Get Started</span>
             </button>
           </div>
         </ScrollReveal>
@@ -353,7 +353,7 @@ export default function LandingPage({ onNavigate }) {
             <div className="landing-why-cta">
               <button className="btn-know-more" onClick={() => onNavigate("about")}>
                 <span className="btn-text-default">Explore More</span>
-                <span className="btn-text-hover">Get a Strategy Call</span>
+                <span className="btn-text-hover">Get Started</span>
               </button>
             </div>
           </ScrollReveal>

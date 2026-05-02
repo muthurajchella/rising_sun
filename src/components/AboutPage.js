@@ -65,15 +65,15 @@ export default function AboutPage() {
       <section className="about-hero-section">
         <div className="about-hero-overlay" />
         <div className="about-hero-container">
-          <div className="about-hero-row">
-            <p className="about-hero-label">{d.hero.label}</p>
+          <p className="about-hero-label">{d.hero.label}</p>
+          <div className="about-hero-flex">
+            <h1 className="about-hero-heading">
+              {d.hero.heading[0]}<br />{d.hero.heading[1]}
+            </h1>
             <div className="about-hero-right-desc">
               <p>{d.hero.description}</p>
             </div>
           </div>
-          <h1 className="about-hero-heading">
-            {d.hero.heading[0]}<br />{d.hero.heading[1]}
-          </h1>
         </div>
       </section>
 

@@ -104,8 +104,8 @@ export default function Navbar({ currentPage, onNavigate }) {
 
         {/* CTA */}
         <button className="btn-know-more desktop-cta" onClick={() => go("contact")}>
-          <span className="btn-text-default">Get a Strategy Call</span>
-          <span className="btn-text-hover">Get a Strategy Call</span>
+          <span className="btn-text-default">Get Started</span>
+          <span className="btn-text-hover">Get Started</span>
         </button>
 
         {/* Hamburger */}
@@ -152,8 +152,8 @@ export default function Navbar({ currentPage, onNavigate }) {
           </li>
         </ul>
         <button className="btn-know-more mobile-cta" onClick={() => go("contact")}>
-          <span className="btn-text-default">Get a Strategy Call</span>
-          <span className="btn-text-hover">Get a Strategy Call</span>
+          <span className="btn-text-default">Get Started</span>
+          <span className="btn-text-hover">Get Started</span>
         </button>
       </div>
     </nav>

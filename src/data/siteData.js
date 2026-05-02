@@ -291,7 +291,7 @@ export const TESTIMONIALS = [
 ];
 
 export const CONTACT = {
-  label: "Get In Touch",
+  label: "",
   heading: ["Enterprise Solutions for", "a Connected World"],
   subheading: "Custom-engineered technical roadmaps designed for performance and interoperability.",
   projectTypes: [
@@ -346,13 +346,11 @@ export const FOOTER_DATA = {
   hongKong: {
     title: "Hong Kong",
     name: "Strategic Operations Centre",
-    address: "No. 82, Samera New Vision, Hong Kong SAR.",
-    location: "https://maps.app.goo.gl/GXNQVjiwjJcYHTKS8"
   },
   chennai: {
     title: "Chennai",
-    name: "Development Center",
-    address: "No. 82, Samera New Township, Tamil Media, India - 820018.",
+    name: "Rising Sun Globalized Firm",
+    address: "No. 90, Opposite Sameera New Vision Township, Vengambakkam, Tamil Nadu, India - 600048.",
     location: "https://maps.app.goo.gl/GXNQVjiwjJcYHTKS8"
   },
   links: ["About Us", "Services", "Portfolio", "Solutions", "Contact Us", "Terms & Conditions"],

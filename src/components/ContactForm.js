@@ -102,9 +102,9 @@ const UNIQUE_CODES = [...new Map(COUNTRY_CODES.map(c => [`${c.code}-${c.country}
 
 const MIN_PHONE_LEN = 6;
 
-const EMAILJS_SERVICE_ID = "service_1p66e2s";
-const EMAILJS_TEMPLATE_ID = "template_fc8w0xk";
-const EMAILJS_PUBLIC_KEY = "Y5UQf8J9rN9FuwHM8";
+const EMAILJS_SERVICE_ID = "service_a5fn9g9";
+const EMAILJS_TEMPLATE_ID = "template_aifi1oz";
+const EMAILJS_PUBLIC_KEY = "_DB4vWz9zrXHpkqCs";
 
 const INQUIRY_CATEGORIES = [
   "AI & Intelligent Automation",
@@ -246,9 +246,9 @@ export default function ContactForm({ title }) {
           value={form[f.name]}
           onChange={handleChange}
           ref={el => (refs.current[f.name] = el)}
-          className={errors[f.name] ? "input-error" : ""}
+          className={`${errors[f.name] ? "input-error" : ""}${!form[f.name] ? " select-placeholder" : ""}`}
         >
-          <option value="">{f.placeholder}</option>
+          <option value="" disabled hidden>{f.placeholder}</option>
           {INQUIRY_CATEGORIES.map(t => (
             <option key={t} value={t}>{t}</option>
           ))}
